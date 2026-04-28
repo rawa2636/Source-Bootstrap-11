@@ -1,5 +1,7 @@
 import sys
 import os
+import time
+import threading
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -15,12 +17,36 @@ from intelligence.memory import load_memory, update_memory, get_accuracy
 
 FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "frontend")
 
+# ── Intelligence cache (30-second TTL) ──
+_intel_cache = {"data": None, "ts": 0}
+_intel_lock = threading.Lock()
+CACHE_TTL = 30
+
+
+def _refresh_cache():
+    data = run_intelligence()
+    with _intel_lock:
+        _intel_cache["data"] = data
+        _intel_cache["ts"]   = time.time()
+    return data
+
+
+def get_intelligence():
+    with _intel_lock:
+        age = time.time() - _intel_cache["ts"]
+        if _intel_cache["data"] and age < CACHE_TTL:
+            return _intel_cache["data"]
+    return _refresh_cache()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("[main] Starting bootstrap layer...")
     refresh_registry()
     start_scheduler()
+    # Warm up cache in background
+    t = threading.Thread(target=_refresh_cache, daemon=True)
+    t.start()
     yield
     print("[main] Shutting down...")
 
@@ -69,14 +95,14 @@ def registry_stats():
     reg = load_registry()
     total = len(reg)
     alive = sum(1 for e in reg if e.get("status") == "alive")
-    dead = sum(1 for e in reg if e.get("status") == "dead")
+    dead  = sum(1 for e in reg if e.get("status") == "dead")
     unknown = total - alive - dead
     return {"total": total, "alive": alive, "dead": dead, "unknown": unknown}
 
 
 @app.get("/intelligence", summary="Run full AI intelligence pipeline for XAUUSD")
 def intelligence():
-    return run_intelligence()
+    return get_intelligence()
 
 
 @app.get("/memory", summary="Inspect current self-learning memory state")
