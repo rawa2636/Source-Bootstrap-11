@@ -1,77 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AI Gold Intelligence</title>
-  <link rel="stylesheet" href="/ui/style.css" />
+  <title>XAU/USD Intelligence Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui/style.css"/>
 </head>
 <body>
 
-  <header>
-    <div class="logo">&#9881; <span>XAUUSD Intelligence Core</span></div>
-    <div class="status-bar">
-      <span id="last-updated">Loading…</span>
-      <span class="dot" id="live-dot"></span>
+<!-- ═══ HEADER ═══ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">XAUUSD</span>
+      <span class="brand-sub">Intelligence Terminal</span>
     </div>
-  </header>
+    <div class="divider-v"></div>
+    <div class="price-ticker">
+      <span class="ticker-label">SPOT</span>
+      <span class="ticker-price" id="h-price">—</span>
+      <span class="ticker-change" id="h-change"></span>
+    </div>
+  </div>
+  <div class="topbar-center">
+    <div class="signal-badge" id="h-signal-badge">
+      <span class="badge-dot"></span>
+      <span class="badge-dir" id="h-dir">LOADING</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="market-status">
+      <span class="live-dot" id="live-dot"></span>
+      <span class="live-label">LIVE</span>
+    </div>
+    <div class="divider-v"></div>
+    <div class="clock" id="clock">—</div>
+    <div class="divider-v"></div>
+    <span class="version-tag">2026</span>
+  </div>
+</header>
 
-  <main>
+<!-- ═══ MAIN GRID ═══ -->
+<div class="workspace">
 
-    <!-- Signal Panel -->
-    <section class="panel signal-panel" id="signal-panel">
-      <div class="panel-label">LIVE SIGNAL</div>
-      <div id="direction" class="direction">—</div>
-      <div class="signal-meta">
-        <div class="stat">
-          <span class="stat-label">Score</span>
-          <span class="stat-value" id="score">—</span>
+  <!-- ── LEFT PANEL ── -->
+  <aside class="panel left-panel">
+
+    <!-- Signal Card -->
+    <section class="card signal-card" id="signal-card">
+      <div class="card-label">LIVE SIGNAL</div>
+      <div class="direction-display" id="direction">—</div>
+      <div class="confidence-wrap">
+        <span class="conf-label">Confidence</span>
+        <div class="conf-bar-track">
+          <div class="conf-bar-fill" id="conf-bar"></div>
         </div>
-        <div class="stat">
-          <span class="stat-label">Confidence</span>
-          <span class="stat-value" id="confidence">—</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Price (XAU/USD)</span>
-          <span class="stat-value" id="price">—</span>
+        <span class="conf-value" id="conf-val">—</span>
+      </div>
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 80 80">
+          <circle class="ring-bg"  cx="40" cy="40" r="32" stroke-width="6"/>
+          <circle class="ring-fill" id="ring-fill" cx="40" cy="40" r="32" stroke-width="6"
+                  stroke-dasharray="201.1" stroke-dashoffset="201.1"/>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-val" id="ring-val">0.00</span>
+          <span class="ring-sub">SCORE</span>
         </div>
       </div>
     </section>
 
-    <!-- Market & Weights -->
-    <section class="panel meta-panel">
-      <div class="panel-label">MARKET</div>
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span class="meta-label">Volatility</span>
-          <span class="meta-val" id="volatility">—</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Source</span>
-          <span class="meta-val" id="mkt-source">—</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">USD Weakness</span>
-          <span class="meta-val" id="usd-weakness">—</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Sentiment Bias</span>
-          <span class="meta-val" id="sentiment-label">—</span>
-        </div>
+    <!-- Trading Levels -->
+    <section class="card trade-levels-card">
+      <div class="card-label">ORDER PARAMETERS</div>
+      <div class="trade-row entry-row">
+        <span class="tl-icon">⬤</span>
+        <span class="tl-key">Entry</span>
+        <span class="tl-val mono" id="tl-entry">—</span>
       </div>
-
-      <div class="panel-label" style="margin-top:18px">ADAPTIVE WEIGHTS</div>
-      <div class="weights" id="weights"></div>
+      <div class="trade-row sl-row">
+        <span class="tl-icon">✕</span>
+        <span class="tl-key">Stop Loss</span>
+        <span class="tl-val mono sl" id="tl-sl">—</span>
+      </div>
+      <div class="trade-row tp1-row">
+        <span class="tl-icon">◎</span>
+        <span class="tl-key">TP 1</span>
+        <span class="tl-val mono tp" id="tl-tp1">—</span>
+      </div>
+      <div class="trade-row tp2-row">
+        <span class="tl-icon">◉</span>
+        <span class="tl-key">TP 2</span>
+        <span class="tl-val mono tp" id="tl-tp2">—</span>
+      </div>
+      <div class="trade-row tp3-row">
+        <span class="tl-icon">●</span>
+        <span class="tl-key">TP 3</span>
+        <span class="tl-val mono tp" id="tl-tp3">—</span>
+      </div>
+      <div class="rr-badge">
+        <span class="rr-label">Risk / Reward</span>
+        <span class="rr-val" id="rr-val">— : 1</span>
+      </div>
     </section>
 
-    <!-- News Feed -->
-    <section class="panel news-panel">
-      <div class="panel-label">LIVE NEWS FEED <span id="news-count"></span></div>
-      <div id="news-feed"></div>
+    <!-- Adaptive Weights -->
+    <section class="card weights-card">
+      <div class="card-label">ADAPTIVE WEIGHTS <span class="badge-acc" id="acc-badge"></span></div>
+      <div id="weights-list"></div>
+    </section>
+
+    <!-- Market Stats -->
+    <section class="card stats-card">
+      <div class="card-label">MARKET CONDITIONS</div>
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <span class="sc-label">Volatility</span>
+          <span class="sc-val" id="sc-vol">—</span>
+        </div>
+        <div class="stat-cell">
+          <span class="sc-label">USD Weakness</span>
+          <span class="sc-val" id="sc-usd">—</span>
+        </div>
+        <div class="stat-cell">
+          <span class="sc-label">Sentiment</span>
+          <span class="sc-val" id="sc-sent">—</span>
+        </div>
+        <div class="stat-cell">
+          <span class="sc-label">Source</span>
+          <span class="sc-val small" id="sc-src">—</span>
+        </div>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- ── MIDDLE PANEL ── -->
+  <main class="panel mid-panel">
+
+    <!-- Price + Sparkline -->
+    <section class="card price-card">
+      <div class="price-header">
+        <div>
+          <div class="price-main" id="price-main">—</div>
+          <div class="price-sub">XAU / USD &nbsp;·&nbsp; <span id="price-source">—</span></div>
+        </div>
+        <div class="price-right">
+          <div class="daily-range-label">Est. Daily Range</div>
+          <div class="daily-range-val" id="daily-range">—</div>
+        </div>
+      </div>
+      <canvas id="sparkline" class="sparkline" height="60"></canvas>
+    </section>
+
+    <!-- Deep Liquidity -->
+    <section class="card liquidity-card">
+      <div class="card-label">DEEP LIQUIDITY ZONES</div>
+      <div class="liq-table-wrap">
+        <table class="liq-table">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Price</th>
+              <th>Distance</th>
+              <th>Strength</th>
+            </tr>
+          </thead>
+          <tbody id="liq-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fibonacci -->
+    <section class="card fib-card">
+      <div class="card-label">FIBONACCI RETRACEMENTS</div>
+      <div class="fib-list" id="fib-list"></div>
+    </section>
+
+    <!-- Pivot Points Mini -->
+    <section class="card pivot-card">
+      <div class="card-label">PIVOT POINTS  <span class="pivot-sub">(Daily)</span></div>
+      <div class="pivot-grid" id="pivot-grid"></div>
     </section>
 
   </main>
 
-  <script src="/ui/app.js"></script>
+  <!-- ── RIGHT PANEL ── -->
+  <aside class="panel right-panel">
+
+    <section class="card news-card">
+      <div class="news-header">
+        <div class="card-label">LIVE NEWS FEED <span id="news-badge" class="news-badge"></span></div>
+        <div class="news-filters">
+          <button class="nf-btn active" data-filter="all">All</button>
+          <button class="nf-btn" data-filter="bullish">Bullish</button>
+          <button class="nf-btn" data-filter="bearish">Bearish</button>
+        </div>
+      </div>
+      <div class="news-stats" id="news-stats"></div>
+      <div class="news-feed" id="news-feed"></div>
+    </section>
+
+  </aside>
+
+</div>
+
+<!-- ═══ STATUS BAR ═══ -->
+<footer class="statusbar">
+  <span id="last-update">Initializing…</span>
+  <span class="status-sep">·</span>
+  <span id="status-msg">Connecting to data streams</span>
+</footer>
+
+<script src="/ui/app.js"></script>
 </body>
 </html>
