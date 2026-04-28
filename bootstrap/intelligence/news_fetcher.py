@@ -1,6 +1,7 @@
 import feedparser
 import sys
 import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
@@ -41,17 +42,34 @@ def fetch_news() -> list[dict]:
     return news
 
 
+def _enrich_one(item: dict) -> dict:
+    text = item["title"] + " " + item.get("content", "")
+    ai = analyze_with_llm(text)
+    return {
+        "title": item["title"],
+        "source": item.get("source", ""),
+        "published": item.get("published", ""),
+        "summary": ai.get("summary", item["title"][:120]),
+        "sentiment": ai.get("sentiment", "neutral"),
+        "impact": ai.get("impact", "low"),
+    }
+
+
 def enrich_news(news: list[dict]) -> list[dict]:
     enriched = []
-    for item in news:
-        text = item["title"] + " " + item.get("content", "")
-        ai = analyze_with_llm(text)
-        enriched.append({
-            "title": item["title"],
-            "source": item.get("source", ""),
-            "published": item.get("published", ""),
-            "summary": ai.get("summary", item["title"][:120]),
-            "sentiment": ai.get("sentiment", "neutral"),
-            "impact": ai.get("impact", "low"),
-        })
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(_enrich_one, item): item for item in news}
+        for future in as_completed(futures):
+            try:
+                enriched.append(future.result())
+            except Exception:
+                item = futures[future]
+                enriched.append({
+                    "title": item["title"],
+                    "source": item.get("source", ""),
+                    "published": item.get("published", ""),
+                    "summary": item["title"][:120],
+                    "sentiment": "neutral",
+                    "impact": "low",
+                })
     return enriched
