@@ -5,6 +5,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from utils import get_random_active
+from intelligence.llm_router import analyze_with_llm
 
 STATIC_FEEDS = [
     "https://news.google.com/rss/search?q=gold+XAUUSD",
@@ -30,8 +31,27 @@ def fetch_news() -> list[dict]:
                     "content": entry.get("summary", ""),
                     "source": url,
                     "published": entry.get("published", ""),
+                    "sentiment": "neutral",
+                    "impact": "low",
+                    "summary": "",
                 })
         except Exception:
             continue
 
     return news
+
+
+def enrich_news(news: list[dict]) -> list[dict]:
+    enriched = []
+    for item in news:
+        text = item["title"] + " " + item.get("content", "")
+        ai = analyze_with_llm(text)
+        enriched.append({
+            "title": item["title"],
+            "source": item.get("source", ""),
+            "published": item.get("published", ""),
+            "summary": ai.get("summary", item["title"][:120]),
+            "sentiment": ai.get("sentiment", "neutral"),
+            "impact": ai.get("impact", "low"),
+        })
+    return enriched

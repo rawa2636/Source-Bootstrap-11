@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Gold Intelligence</title>
+  <link rel="stylesheet" href="/ui/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">&#9881; <span>XAUUSD Intelligence Core</span></div>
+    <div class="status-bar">
+      <span id="last-updated">Loading…</span>
+      <span class="dot" id="live-dot"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Signal Panel -->
+    <section class="panel signal-panel" id="signal-panel">
+      <div class="panel-label">LIVE SIGNAL</div>
+      <div id="direction" class="direction">—</div>
+      <div class="signal-meta">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Confidence</span>
+          <span class="stat-value" id="confidence">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Price (XAU/USD)</span>
+          <span class="stat-value" id="price">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market & Weights -->
+    <section class="panel meta-panel">
+      <div class="panel-label">MARKET</div>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Volatility</span>
+          <span class="meta-val" id="volatility">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Source</span>
+          <span class="meta-val" id="mkt-source">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">USD Weakness</span>
+          <span class="meta-val" id="usd-weakness">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Sentiment Bias</span>
+          <span class="meta-val" id="sentiment-label">—</span>
+        </div>
+      </div>
+
+      <div class="panel-label" style="margin-top:18px">ADAPTIVE WEIGHTS</div>
+      <div class="weights" id="weights"></div>
+    </section>
+
+    <!-- News Feed -->
+    <section class="panel news-panel">
+      <div class="panel-label">LIVE NEWS FEED <span id="news-count"></span></div>
+      <div id="news-feed"></div>
+    </section>
+
+  </main>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>

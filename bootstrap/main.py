@@ -4,12 +4,16 @@ import os
 sys.path.insert(0, os.path.dirname(__file__))
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 from scheduler import start_scheduler, refresh_registry
 from utils import get_random_active, get_all_alive
 from registry import load_registry
 from intelligence.orchestrator import run_intelligence
+from intelligence.memory import load_memory, update_memory, get_accuracy
+
+FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "frontend")
 
 
 @asynccontextmanager
@@ -22,16 +26,23 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="AI Source Bootstrap Layer",
-    description="Loads, monitors, and serves active AI API source URLs from the no-cost-ai registry.",
-    version="1.0.0",
+    title="AI Gold Intelligence",
+    description="Bootstrap layer + XAUUSD intelligence pipeline with self-learning memory.",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
+app.mount("/ui", StaticFiles(directory=FRONTEND_DIR), name="ui")
 
-@app.get("/", summary="Health check")
-def home():
-    return {"status": "Bootstrap Layer Running", "version": "1.0.0"}
+
+@app.get("/", summary="Serve live dashboard")
+def dashboard():
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
+
+@app.get("/api/health", summary="API health check")
+def health():
+    return {"status": "running", "version": "2.0.0"}
 
 
 @app.get("/source", summary="Get a random active source")
@@ -60,14 +71,26 @@ def registry_stats():
     alive = sum(1 for e in reg if e.get("status") == "alive")
     dead = sum(1 for e in reg if e.get("status") == "dead")
     unknown = total - alive - dead
-    return {
-        "total": total,
-        "alive": alive,
-        "dead": dead,
-        "unknown": unknown,
-    }
+    return {"total": total, "alive": alive, "dead": dead, "unknown": unknown}
 
 
 @app.get("/intelligence", summary="Run full AI intelligence pipeline for XAUUSD")
 def intelligence():
     return run_intelligence()
+
+
+@app.get("/memory", summary="Inspect current self-learning memory state")
+def memory_state():
+    mem = load_memory()
+    return {
+        "weights": mem.get("weights", {}),
+        "total_predictions": mem.get("total_predictions", 0),
+        "correct": mem.get("correct", 0),
+        "accuracy": get_accuracy(),
+    }
+
+
+@app.post("/feedback", summary="Feed prediction result back into memory for self-learning")
+def feedback(prediction: str, actual: str):
+    update_memory(prediction, actual)
+    return {"status": "updated", "accuracy": get_accuracy()}
