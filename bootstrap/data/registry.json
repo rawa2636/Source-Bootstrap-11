@@ -1,1178 +1,1178 @@
 [
   {
-    "primary": "https://yupp.ai/",
+    "primary": "https://character.ai",
     "backup": [
-      "https://groq.com",
-      "https://sharedchat.cn",
-      "https://lobechat.com/",
-      "https://huggingface.co/spaces",
-      "https://tatsu-lab.github.io/alpaca_eval/"
+      "https://chat2.free2gpt.com/",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+      "https://openrouter.ai/rankings",
+      "https://www.phind.com",
+      "https://huggingface.co/spaces"
     ],
-    "last_checked": "2026-04-28T19:58:07.545165+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.anthropic.com/api",
-    "backup": [
-      "https://chat.deepseek.com",
-      "https://console.groq.com/playground",
-      "https://elevenlabs.io",
-      "https://sharedchat.cn",
-      "https://deepinfra.com/chat"
-    ],
-    "last_checked": "2026-04-28T19:58:07.867871+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://developers.cloudflare.com/workers-ai",
-    "backup": [
-      "https://kimi.com",
-      "https://img.shields.io/badge/Status-Active-green",
-      "https://www.riffusion.com",
-      "https://pika.art",
-      "https://mirexa.vercel.app/"
-    ],
-    "last_checked": "2026-04-28T19:58:07.976356+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://fakeyou.com",
-    "backup": [
-      "https://huggingface.co/models",
-      "https://site.eqing.tech/",
-      "https://ideogram.ai",
-      "https://app.lumioai.tech/",
-      "https://www.udio.com"
-    ],
-    "last_checked": "2026-04-28T19:58:08.188506+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://huggingface.co/spaces/mteb/leaderboard",
-    "backup": [
-      "https://img.shields.io/badge/License-MIT-brightgreen",
-      "https://www.bing.com/images/create",
-      "https://www.uberduck.ai",
-      "https://firefly.adobe.com",
-      "https://openrouter.ai/docs"
-    ],
-    "last_checked": "2026-04-28T19:58:08.360538+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://kimi.com",
-    "backup": [
-      "https://lmarena.ai/",
-      "https://huggingface.co/models",
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
-      "https://flowgpt.com/",
-      "https://chat.deepseek.com"
-    ],
-    "last_checked": "2026-04-28T19:58:10.222319+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://grok.com/chat",
-    "backup": [
-      "https://www.ibm.com/products/watsonx-ai",
-      "https://groq.com",
-      "https://chat.ai365vip.com/en",
-      "https://www.udio.com",
-      "https://g4f.dev/"
-    ],
-    "last_checked": "2026-04-28T19:58:10.430592+00:00",
+    "last_checked": "2026-04-28T21:43:46.767000+00:00",
     "status": "alive"
   },
   {
     "primary": "https://img.shields.io/badge/No--Signup--Required-darkgreen",
     "backup": [
-      "https://www.bing.com/images/create",
-      "https://site.eqing.tech/",
-      "https://chatgpt.com",
-      "https://fireworks.ai",
-      "https://ttsmp3.com"
-    ],
-    "last_checked": "2026-04-28T19:58:10.500447+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://designer.microsoft.com",
-    "backup": [
-      "https://openrouter.ai/rankings",
-      "https://lobechat.com/",
-      "https://ttsmp3.com",
-      "https://www.udio.com",
-      "https://character.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:10.575182+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://leonardo.ai",
-    "backup": [
-      "https://llm7.io/",
-      "https://kiro.dev",
-      "https://img.shields.io/badge/Status-Active-green",
-      "https://app.pixverse.ai",
-      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard"
-    ],
-    "last_checked": "2026-04-28T19:58:10.631029+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://poe.com",
-    "backup": [
-      "https://poe.com",
-      "https://g4f.dev/api_key.html",
-      "https://www.udio.com",
-      "https://flowgpt.com/",
-      "https://yupp.ai/leaderboard"
-    ],
-    "last_checked": "2026-04-28T19:58:10.755662+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
-    "backup": [
-      "https://deepinfra.com/chat",
-      "https://www.ibm.com/products/watsonx-ai",
-      "https://g4f.dev/api_key.html",
-      "https://lobechat.com/",
-      "https://llm7.io/"
-    ],
-    "last_checked": "2026-04-28T19:58:10.855700+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://nocostai.vercel.app/",
-    "backup": [
-      "https://www.krea.ai",
-      "https://pika.art",
-      "https://huggingface.co/spaces/mteb/leaderboard",
-      "https://pi.ai",
-      "https://openrouter.ai/docs"
-    ],
-    "last_checked": "2026-04-28T19:58:10.952692+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://pi.ai",
-    "backup": [
-      "https://sharedchat.cn",
-      "https://theoldllm.vercel.app/",
-      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
-      "https://g4f.dev/api_key.html",
-      "https://heck.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:11.026687+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://yupp.ai/leaderboard",
-    "backup": [
+      "https://lmarena.ai/",
       "https://grok.com/chat",
-      "https://fireworks.ai",
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
-      "https://perplexity.ai",
-      "https://pika.art"
-    ],
-    "last_checked": "2026-04-28T19:58:11.095435+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.udio.com",
-    "backup": [
-      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
-      "https://tatsu-lab.github.io/alpaca_eval/",
-      "https://yupp.ai/leaderboard",
-      "https://chat.mistral.ai",
-      "https://platform.deepseek.com"
-    ],
-    "last_checked": "2026-04-28T19:58:11.462226+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://platform.openai.com",
-    "backup": [
-      "https://chat.deepseek.com",
-      "https://groq.com",
-      "https://kimi.com",
-      "https://www.phind.com",
-      "https://yupp.ai/"
-    ],
-    "last_checked": "2026-04-28T19:58:11.546053+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://app.lumioai.tech/",
-    "backup": [
-      "https://www.ibm.com/products/watsonx-ai",
-      "https://heck.ai",
-      "https://link.fuckicoding.com/",
-      "https://www.meta.ai",
-      "https://img.shields.io/badge/License-MIT-brightgreen"
-    ],
-    "last_checked": "2026-04-28T19:58:12.022352+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://lmarena.ai/",
-    "backup": [
-      "https://docs.puter.com/introduction/",
-      "https://ai.google.dev",
-      "https://tatsu-lab.github.io/alpaca_eval/",
-      "https://artificialanalysis.ai/",
-      "https://umint-ai.hf.space/"
-    ],
-    "last_checked": "2026-04-28T19:58:12.142642+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://copilot.microsoft.com",
-    "backup": [
-      "https://img.shields.io/badge/Free--AI-List-blue",
-      "https://flowgpt.com/",
-      "https://developers.cloudflare.com/workers-ai",
-      "https://app.pixverse.ai",
-      "https://img.shields.io/badge/Status-Active-green"
-    ],
-    "last_checked": "2026-04-28T19:58:12.241705+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://poe.com",
-    "backup": [
-      "https://writesonic.com/chat",
-      "https://chat.ai365vip.com/en",
-      "https://freegpt.es/",
-      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://www.bing.com/images/create",
+      "https://llm7.io/",
       "https://fireworks.ai"
     ],
-    "last_checked": "2026-04-28T19:58:12.336562+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://github.com/mfoud444/ollamafreeapi/",
-    "backup": [
-      "https://www.bing.com/images/create",
-      "https://stableaudio.com",
-      "https://chat.mistral.ai",
-      "https://mirexa.vercel.app/",
-      "https://console.groq.com/playground"
-    ],
-    "last_checked": "2026-04-28T19:58:12.808894+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://gemini.google.com",
-    "backup": [
-      "https://pika.art",
-      "https://chat2.free2gpt.com/",
-      "https://docs.puter.com/introduction/",
-      "https://llm7.io/",
-      "https://www.riffusion.com"
-    ],
-    "last_checked": "2026-04-28T19:58:13.418851+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://origin.eqing.tech/",
-    "backup": [
-      "https://poe.com",
-      "https://www.fotor.com/",
-      "https://suno.com",
-      "https://fireworks.ai",
-      "https://lmarena.ai/leaderboard"
-    ],
-    "last_checked": "2026-04-28T19:58:14.456248+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://huggingface.co/spaces",
-    "backup": [
-      "https://platform.deepseek.com",
-      "https://kimi.com",
-      "https://www.phind.com",
-      "https://umint-ai.hf.space/",
-      "https://www.krea.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:14.866808+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://chat.ai365vip.com/en",
-    "backup": [
-      "https://link.fuckicoding.com/",
-      "https://fireworks.ai",
-      "https://sharedchat.cn",
-      "https://g4f.dev/",
-      "https://chatgpt.com"
-    ],
-    "last_checked": "2026-04-28T19:58:14.935961+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://umint-ai.hf.space/",
-    "backup": [
-      "https://ai.google.dev",
-      "https://writesonic.com/chat",
-      "https://designer.microsoft.com",
-      "https://free.netfly.top/",
-      "https://huggingface.co/spaces/mteb/leaderboard"
-    ],
-    "last_checked": "2026-04-28T19:58:15.082424+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://sur.pollinations.ai/",
-    "backup": [
-      "https://img.shields.io/badge/Status-Active-green",
-      "https://mirexa.vercel.app/",
-      "https://firefly.adobe.com",
-      "https://heck.ai",
-      "https://ttsmp3.com"
-    ],
-    "last_checked": "2026-04-28T19:58:15.175524+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://g4f.dev/docs/ready_to_use.html",
-    "backup": [
-      "https://console.groq.com/playground",
-      "https://copilot.microsoft.com",
-      "https://www.phind.com",
-      "https://www.uberduck.ai",
-      "https://www.anthropic.com/api"
-    ],
-    "last_checked": "2026-04-28T19:58:15.224351+00:00",
+    "last_checked": "2026-04-28T21:43:46.825784+00:00",
     "status": "alive"
   },
   {
     "primary": "https://www.meta.ai",
     "backup": [
-      "https://www.krea.ai",
-      "https://umint-ai.hf.space/",
-      "https://pollinations.ai/",
-      "https://perchance.org/wtr90dexsn",
-      "https://openrouter.ai/rankings"
+      "https://groq.com",
+      "https://free.netfly.top/",
+      "https://ttsmp3.com",
+      "https://docs.puter.com/introduction/",
+      "https://writesonic.com/chat"
     ],
-    "last_checked": "2026-04-28T19:58:15.286990+00:00",
+    "last_checked": "2026-04-28T21:43:46.889233+00:00",
     "status": "alive"
   },
   {
-    "primary": "https://mirexa.vercel.app/",
+    "primary": "https://claude.ai",
     "backup": [
-      "https://link.fuckicoding.com/",
-      "https://llm7.io/",
-      "https://console.groq.com/playground",
-      "https://uncloseai.com/",
-      "https://gemini.google.com"
-    ],
-    "last_checked": "2026-04-28T19:58:15.455452+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://openrouter.ai/docs",
-    "backup": [
-      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
-      "https://github.com/mfoud444/ollamafreeapi/",
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
-      "https://deepinfra.com/chat",
-      "https://pollinations.ai/"
-    ],
-    "last_checked": "2026-04-28T19:58:16.226383+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.ibm.com/products/watsonx-ai",
-    "backup": [
-      "https://g4f.dev/docs/ready_to_use.html",
-      "https://lmarena.ai/leaderboard",
-      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
-      "https://ai-sdk.dev",
-      "https://aichatgptfree.org/"
-    ],
-    "last_checked": "2026-04-28T19:58:16.531034+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://link.fuckicoding.com/",
-    "backup": [
-      "https://writesonic.com/chat",
-      "https://umint-ai.hf.space/",
-      "https://heck.ai",
       "https://ai.google.dev",
-      "https://character.ai"
+      "https://mirexa.vercel.app/",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://g4f.dev/",
+      "https://voicegenerator.io"
     ],
-    "last_checked": "2026-04-28T19:58:17.221779+00:00",
+    "last_checked": "2026-04-28T21:43:46.953279+00:00",
     "status": "alive"
   },
   {
     "primary": "https://perplexity.ai",
     "backup": [
-      "https://huggingface.co/spaces/mteb/leaderboard",
-      "https://www.anthropic.com/api",
-      "https://claude.ai",
-      "https://app.lumioai.tech/",
-      "https://theoldllm.vercel.app/"
-    ],
-    "last_checked": "2026-04-28T19:58:17.353447+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://character.ai",
-    "backup": [
-      "https://suno.com",
-      "https://origin.eqing.tech/",
-      "https://www.riffusion.com",
-      "https://designer.microsoft.com",
-      "https://chat.mistral.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:17.418472+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://chat2.free2gpt.com/",
-    "backup": [
-      "https://perplexity.ai",
-      "https://groq.com",
-      "https://www.bing.com/images/create",
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
-      "https://sur.pollinations.ai/"
-    ],
-    "last_checked": "2026-04-28T19:58:17.585906+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://ttsmp3.com",
-    "backup": [
-      "https://docs.puter.com/introduction/",
-      "https://deepinfra.com/chat",
-      "https://huggingface.co/spaces/mteb/leaderboard",
-      "https://developers.cloudflare.com/workers-ai",
-      "https://fakeyou.com"
-    ],
-    "last_checked": "2026-04-28T19:58:17.850914+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://site.eqing.tech/",
-    "backup": [
-      "https://origin.eqing.tech/",
-      "https://ollama.com",
-      "https://g4f.dev/api_key.html",
-      "https://chat.ai365vip.com/en",
-      "https://elevenlabs.io"
-    ],
-    "last_checked": "2026-04-28T19:58:18.870135+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.genmo.ai",
-    "backup": [
-      "https://poe.com",
-      "https://fakeyou.com",
-      "https://g4f.dev/",
-      "https://chatgpt.com",
-      "https://origin.eqing.tech/"
-    ],
-    "last_checked": "2026-04-28T19:58:19.101877+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://firefly.adobe.com",
-    "backup": [
-      "https://runwayml.com/",
-      "https://www.riffusion.com",
-      "https://vheer.com/",
-      "https://platform.openai.com",
-      "https://perchance.org/wtr90dexsn"
-    ],
-    "last_checked": "2026-04-28T19:58:19.262161+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://llm7.io/",
-    "backup": [
-      "https://img.shields.io/badge/License-MIT-brightgreen",
-      "https://origin.eqing.tech/",
-      "https://www.meta.ai",
-      "https://ollama.com",
-      "https://kiro.dev"
-    ],
-    "last_checked": "2026-04-28T19:58:19.401218+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://sharedchat.cn",
-    "backup": [
-      "https://openrouter.ai/docs",
       "https://umint-ai.hf.space/",
-      "https://platform.deepseek.com",
-      "https://www.krea.ai",
-      "https://lmarena.ai/"
-    ],
-    "last_checked": "2026-04-28T19:58:19.474886+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://groq.com",
-    "backup": [
-      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
-      "https://kimi.com",
-      "https://uncloseai.com/",
-      "https://yupp.ai/leaderboard",
-      "https://poe.com"
-    ],
-    "last_checked": "2026-04-28T19:58:19.655780+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://fireworks.ai",
-    "backup": [
-      "https://www.meta.ai",
-      "https://img.shields.io/badge/Free--AI-List-blue",
-      "https://platform.deepseek.com",
-      "https://flowgpt.com/",
-      "https://github.com/mfoud444/ollamafreeapi/"
-    ],
-    "last_checked": "2026-04-28T19:58:19.897256+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://ideogram.ai",
-    "backup": [
-      "https://developers.cloudflare.com/workers-ai",
-      "https://img.shields.io/badge/Status-Active-green",
-      "https://replicate.com",
-      "https://poe.com",
-      "https://umint-ai.hf.space/"
-    ],
-    "last_checked": "2026-04-28T19:58:19.961660+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://artificialanalysis.ai/",
-    "backup": [
-      "https://ollama.com",
-      "https://g4f.dev/docs/ready_to_use.html",
-      "https://ai.google.dev",
-      "https://chat2.free2gpt.com/",
-      "https://img.shields.io/badge/License-MIT-brightgreen"
-    ],
-    "last_checked": "2026-04-28T19:58:20.122148+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.together.ai",
-    "backup": [
-      "https://perplexity.ai",
-      "https://poe.com",
-      "https://claude.ai",
-      "https://freegpt.es/",
-      "https://heck.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:20.271444+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://vheer.com/",
-    "backup": [
-      "https://www.phind.com",
-      "https://voicegenerator.io",
-      "https://yupp.ai/",
-      "https://stableaudio.com",
-      "https://pi.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:20.671510+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://uncloseai.com/",
-    "backup": [
-      "https://img.shields.io/badge/Signup--Required-red",
-      "https://fireworks.ai",
-      "https://llm7.io/",
-      "https://perplexity.ai",
-      "https://pi.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:20.840935+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://perchance.org/wtr90dexsn",
-    "backup": [
-      "https://console.groq.com/playground",
-      "https://ai.google.dev",
-      "https://firefly.adobe.com",
-      "https://chat.mistral.ai",
-      "https://huggingface.co/spaces/mteb/leaderboard"
-    ],
-    "last_checked": "2026-04-28T19:58:20.895116+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://img.shields.io/badge/Status-Active-green",
-    "backup": [
-      "https://www.fotor.com/",
-      "https://lmarena.ai/",
-      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
-      "https://pi.ai",
-      "https://writesonic.com/chat"
-    ],
-    "last_checked": "2026-04-28T19:58:20.971469+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://openrouter.ai/rankings",
-    "backup": [
-      "https://deepinfra.com/chat",
-      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
-      "https://free.netfly.top/",
-      "https://vheer.com/",
-      "https://fireworks.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:21.283688+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://huggingface.co/models",
-    "backup": [
-      "https://vheer.com/",
-      "https://img.shields.io/badge/Signup--Required-red",
-      "https://chat.deepseek.com",
-      "https://img.shields.io/badge/Status-Active-green",
-      "https://theoldllm.vercel.app/"
-    ],
-    "last_checked": "2026-04-28T19:58:21.448971+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://docs.puter.com/introduction/",
-    "backup": [
-      "https://nocostai.vercel.app/",
-      "https://aichatgptfree.org/",
-      "https://deepinfra.com/chat",
-      "https://lmarena.ai/leaderboard",
-      "https://www.ibm.com/products/watsonx-ai"
-    ],
-    "last_checked": "2026-04-28T19:58:21.660635+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://theoldllm.vercel.app/",
-    "backup": [
-      "https://www.ibm.com/products/watsonx-ai",
-      "https://fakeyou.com",
-      "https://app.pixverse.ai",
-      "https://g4f.dev/docs/ready_to_use.html",
-      "https://developer.puter.com/tutorials/free-unlimited-ai-api/"
-    ],
-    "last_checked": "2026-04-28T19:58:21.733761+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://free.netfly.top/",
-    "backup": [
-      "https://www.anthropic.com/api",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+      "https://groq.com",
       "https://www.genmo.ai",
-      "https://pollinations.ai/",
-      "https://huggingface.co/models",
       "https://chatgpt.com"
     ],
-    "last_checked": "2026-04-28T19:58:21.968300+00:00",
+    "last_checked": "2026-04-28T21:43:47.096367+00:00",
     "status": "alive"
   },
   {
-    "primary": "https://www.krea.ai",
+    "primary": "https://www.udio.com",
     "backup": [
-      "https://yupp.ai/",
-      "https://elevenlabs.io",
-      "https://deepinfra.com/chat",
-      "https://pika.art",
-      "https://console.groq.com/playground"
-    ],
-    "last_checked": "2026-04-28T19:58:22.183589+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.fotor.com/",
-    "backup": [
-      "https://ideogram.ai",
-      "https://chat2.free2gpt.com/",
-      "https://suno.com",
-      "https://deepinfra.com/chat",
-      "https://www.ibm.com/products/watsonx-ai"
-    ],
-    "last_checked": "2026-04-28T19:58:22.273235+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.uberduck.ai",
-    "backup": [
-      "https://runwayml.com/",
-      "https://llm7.io/",
-      "https://designer.microsoft.com",
-      "https://www.ibm.com/products/watsonx-ai",
+      "https://chat.ai365vip.com/en",
+      "https://chatgpt.com",
+      "https://vheer.com/",
+      "https://chat.mistral.ai",
       "https://perchance.org/wtr90dexsn"
     ],
-    "last_checked": "2026-04-28T19:58:22.427941+00:00",
+    "last_checked": "2026-04-28T21:43:47.485803+00:00",
     "status": "alive"
   },
   {
-    "primary": "https://kiro.dev",
+    "primary": "https://voicegenerator.io",
     "backup": [
-      "https://vheer.com/",
-      "https://img.shields.io/badge/Signup--Required-red",
-      "https://chat.deepseek.com",
-      "https://www.krea.ai",
-      "https://tatsu-lab.github.io/alpaca_eval/"
+      "https://sharedchat.cn",
+      "https://yupp.ai/leaderboard",
+      "https://umint-ai.hf.space/",
+      "https://www.riffusion.com",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard"
     ],
-    "last_checked": "2026-04-28T19:58:22.514342+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://lmarena.ai/leaderboard",
-    "backup": [
-      "https://claude.ai",
-      "https://runwayml.com/",
-      "https://designer.microsoft.com",
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
-      "https://vheer.com/"
-    ],
-    "last_checked": "2026-04-28T19:58:22.651724+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://deepinfra.com/chat",
-    "backup": [
-      "https://ttsmp3.com",
-      "https://www.uberduck.ai",
-      "https://pi.ai",
-      "https://fireworks.ai",
-      "https://huggingface.co/models"
-    ],
-    "last_checked": "2026-04-28T19:58:22.792454+00:00",
+    "last_checked": "2026-04-28T21:43:47.652912+00:00",
     "status": "alive"
   },
   {
     "primary": "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
     "backup": [
-      "https://www.krea.ai",
-      "https://chat.mistral.ai",
-      "https://img.shields.io/badge/License-MIT-brightgreen",
-      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://mirexa.vercel.app/",
+      "https://fakeyou.com",
+      "https://claude.ai",
+      "https://www.bing.com/images/create",
+      "https://tatsu-lab.github.io/alpaca_eval/"
+    ],
+    "last_checked": "2026-04-28T21:43:48.585643+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://docs.puter.com/introduction/",
+    "backup": [
+      "https://platform.openai.com",
+      "https://poe.com",
+      "https://pi.ai",
+      "https://huggingface.co/spaces/mteb/leaderboard",
       "https://fakeyou.com"
     ],
-    "last_checked": "2026-04-28T19:58:23.723451+00:00",
+    "last_checked": "2026-04-28T21:43:48.875844+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://chatgpt.com",
+    "backup": [
+      "https://www.riffusion.com",
+      "https://fakeyou.com",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://designer.microsoft.com",
+      "https://huggingface.co/spaces/mteb/leaderboard"
+    ],
+    "last_checked": "2026-04-28T21:43:48.937679+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://leonardo.ai",
+    "backup": [
+      "https://sharedchat.cn",
+      "https://uncloseai.com/",
+      "https://www.genmo.ai",
+      "https://ttsmp3.com",
+      "https://site.eqing.tech/"
+    ],
+    "last_checked": "2026-04-28T21:43:49.005946+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://suno.com",
+    "backup": [
+      "https://aichatgptfree.org/",
+      "https://platform.deepseek.com",
+      "https://poe.com",
+      "https://www.ibm.com/products/watsonx-ai",
+      "https://www.bing.com/images/create"
+    ],
+    "last_checked": "2026-04-28T21:43:49.320443+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://ai.google.dev",
+    "backup": [
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://claude.ai",
+      "https://ideogram.ai",
+      "https://openrouter.ai/docs",
+      "https://app.lumioai.tech/"
+    ],
+    "last_checked": "2026-04-28T21:43:49.661974+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://site.eqing.tech/",
+    "backup": [
+      "https://groq.com",
+      "https://ttsmp3.com",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://grok.com/chat",
+      "https://llm7.io/"
+    ],
+    "last_checked": "2026-04-28T21:43:50.577227+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://gemini.google.com",
+    "backup": [
+      "https://www.krea.ai",
+      "https://ttsmp3.com",
+      "https://pika.art",
+      "https://voicegenerator.io",
+      "https://huggingface.co/spaces"
+    ],
+    "last_checked": "2026-04-28T21:43:50.651462+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.anthropic.com/api",
+    "backup": [
+      "https://link.fuckicoding.com/",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://writesonic.com/chat",
+      "https://g4f.dev/api_key.html",
+      "https://stableaudio.com"
+    ],
+    "last_checked": "2026-04-28T21:43:50.978419+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://platform.deepseek.com",
+    "backup": [
+      "https://www.meta.ai",
+      "https://groq.com",
+      "https://yupp.ai/leaderboard",
+      "https://huggingface.co/spaces",
+      "https://developers.cloudflare.com/workers-ai"
+    ],
+    "last_checked": "2026-04-28T21:43:51.389370+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://github.com/mfoud444/ollamafreeapi/",
+    "backup": [
+      "https://yupp.ai/",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://deepinfra.com/chat",
+      "https://stableaudio.com",
+      "https://developers.cloudflare.com/workers-ai"
+    ],
+    "last_checked": "2026-04-28T21:43:51.471702+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.genmo.ai",
+    "backup": [
+      "https://g4f.dev/api_key.html",
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://ai-sdk.dev",
+      "https://huggingface.co/spaces",
+      "https://copilot.microsoft.com"
+    ],
+    "last_checked": "2026-04-28T21:43:51.676801+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.riffusion.com",
+    "backup": [
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://pika.art",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://yupp.ai/leaderboard",
+      "https://runwayml.com/"
+    ],
+    "last_checked": "2026-04-28T21:43:52.245226+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://flowgpt.com/",
+    "backup": [
+      "https://yupp.ai/leaderboard",
+      "https://kimi.com",
+      "https://lmarena.ai/leaderboard",
+      "https://console.groq.com/playground",
+      "https://stableaudio.com"
+    ],
+    "last_checked": "2026-04-28T21:43:52.296894+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://chat2.free2gpt.com/",
+    "backup": [
+      "https://app.lumioai.tech/",
+      "https://link.fuckicoding.com/",
+      "https://gemini.google.com",
+      "https://www.phind.com",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
+    ],
+    "last_checked": "2026-04-28T21:43:52.395274+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://chat.deepseek.com",
+    "backup": [
+      "https://uncloseai.com/",
+      "https://replicate.com",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://pika.art",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/"
+    ],
+    "last_checked": "2026-04-28T21:43:52.530540+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://lmarena.ai/",
+    "backup": [
+      "https://www.udio.com",
+      "https://runwayml.com/",
+      "https://img.shields.io/badge/Signup--Required-red",
+      "https://heck.ai",
+      "https://freegpt.es/"
+    ],
+    "last_checked": "2026-04-28T21:43:52.632599+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://sharedchat.cn",
+    "backup": [
+      "https://stableaudio.com",
+      "https://app.pixverse.ai",
+      "https://nocostai.vercel.app/",
+      "https://www.anthropic.com/api",
+      "https://designer.microsoft.com"
+    ],
+    "last_checked": "2026-04-28T21:43:52.770635+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://poe.com",
+    "backup": [
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://ollama.com",
+      "https://designer.microsoft.com",
+      "https://www.ibm.com/products/watsonx-ai",
+      "https://github.com/mfoud444/ollamafreeapi/"
+    ],
+    "last_checked": "2026-04-28T21:43:52.876063+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://grok.com/chat",
+    "backup": [
+      "https://pika.art",
+      "https://poe.com",
+      "https://pi.ai",
+      "https://perchance.org/wtr90dexsn",
+      "https://llm7.io/"
+    ],
+    "last_checked": "2026-04-28T21:43:53.098458+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://uncloseai.com/",
+    "backup": [
+      "https://www.krea.ai",
+      "https://claude.ai",
+      "https://app.lumioai.tech/",
+      "https://chat.ai365vip.com/en",
+      "https://flowgpt.com/"
+    ],
+    "last_checked": "2026-04-28T21:43:53.359622+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://ideogram.ai",
+    "backup": [
+      "https://mirexa.vercel.app/",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "https://fakeyou.com",
+      "https://origin.eqing.tech/",
+      "https://huggingface.co/spaces"
+    ],
+    "last_checked": "2026-04-28T21:43:53.431692+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://pollinations.ai/",
+    "backup": [
+      "https://flowgpt.com/",
+      "https://sharedchat.cn",
+      "https://chat.deepseek.com",
+      "https://copilot.microsoft.com",
+      "https://lmarena.ai/"
+    ],
+    "last_checked": "2026-04-28T21:43:53.523436+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://app.lumioai.tech/",
+    "backup": [
+      "https://www.bing.com/images/create",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+      "https://designer.microsoft.com",
+      "https://chat.deepseek.com",
+      "https://ollama.com"
+    ],
+    "last_checked": "2026-04-28T21:43:53.667406+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://fakeyou.com",
+    "backup": [
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://stableaudio.com",
+      "https://kimi.com",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://ideogram.ai"
+    ],
+    "last_checked": "2026-04-28T21:43:53.783853+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://elevenlabs.io",
+    "backup": [
+      "https://www.krea.ai",
+      "https://aichatgptfree.org/",
+      "https://perplexity.ai",
+      "https://www.together.ai",
+      "https://firefly.adobe.com"
+    ],
+    "last_checked": "2026-04-28T21:43:54.000245+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://heck.ai",
+    "backup": [
+      "https://ttsmp3.com",
+      "https://grok.com/chat",
+      "https://ideogram.ai",
+      "https://yupp.ai/leaderboard",
+      "https://www.krea.ai"
+    ],
+    "last_checked": "2026-04-28T21:43:54.238385+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://g4f.dev/docs/ready_to_use.html",
+    "backup": [
+      "https://www.meta.ai",
+      "https://origin.eqing.tech/",
+      "https://firefly.adobe.com",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://flowgpt.com/"
+    ],
+    "last_checked": "2026-04-28T21:43:54.373531+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://img.shields.io/badge/License-MIT-brightgreen",
+    "backup": [
+      "https://console.groq.com/playground",
+      "https://link.fuckicoding.com/",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://perplexity.ai",
+      "https://lmarena.ai/leaderboard"
+    ],
+    "last_checked": "2026-04-28T21:43:54.442732+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://openrouter.ai/rankings",
+    "backup": [
+      "https://www.meta.ai",
+      "https://gemini.google.com",
+      "https://ideogram.ai",
+      "https://ai.google.dev",
+      "https://www.krea.ai"
+    ],
+    "last_checked": "2026-04-28T21:43:54.777585+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://kimi.com",
+    "backup": [
+      "https://groq.com",
+      "https://poe.com",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://theoldllm.vercel.app/"
+    ],
+    "last_checked": "2026-04-28T21:43:56.516119+00:00",
     "status": "alive"
   },
   {
     "primary": "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
     "backup": [
-      "https://perchance.org/wtr90dexsn",
-      "https://openrouter.ai/rankings",
-      "https://ai-sdk.dev",
-      "https://deepinfra.com/chat",
-      "https://img.shields.io/badge/Free--AI-List-blue"
+      "https://fireworks.ai",
+      "https://ai.google.dev",
+      "https://platform.deepseek.com",
+      "https://elevenlabs.io",
+      "https://www.bing.com/images/create"
     ],
-    "last_checked": "2026-04-28T19:58:23.807234+00:00",
+    "last_checked": "2026-04-28T21:43:56.562683+00:00",
     "status": "alive"
   },
   {
     "primary": "https://replicate.com",
     "backup": [
       "https://firefly.adobe.com",
-      "https://huggingface.co/models",
-      "https://g4f.dev/",
-      "https://groq.com",
-      "https://ai-sdk.dev"
-    ],
-    "last_checked": "2026-04-28T19:58:24.429119+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://freegpt.es/",
-    "backup": [
-      "https://www.udio.com",
-      "https://sharedchat.cn",
-      "https://platform.deepseek.com",
       "https://g4f.dev/docs/ready_to_use.html",
-      "https://img.shields.io/badge/License-MIT-brightgreen"
-    ],
-    "last_checked": "2026-04-28T19:58:24.726097+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://suno.com",
-    "backup": [
-      "https://openrouter.ai/docs",
-      "https://chat.deepseek.com",
-      "https://www.together.ai",
-      "https://freegpt.es/",
-      "https://chat.mistral.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:25.859517+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://runwayml.com/",
-    "backup": [
-      "https://claude.ai",
-      "https://freegpt.es/",
-      "https://www.uberduck.ai",
-      "https://www.riffusion.com",
-      "https://github.com/mfoud444/ollamafreeapi/"
-    ],
-    "last_checked": "2026-04-28T19:58:26.090620+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://flowgpt.com/",
-    "backup": [
-      "https://g4f.dev/api_key.html",
-      "https://ttsmp3.com",
-      "https://sur.pollinations.ai/",
-      "https://origin.eqing.tech/",
-      "https://openrouter.ai/rankings"
-    ],
-    "last_checked": "2026-04-28T19:58:26.192796+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://voicegenerator.io",
-    "backup": [
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
-      "https://tatsu-lab.github.io/alpaca_eval/",
-      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
-      "https://www.together.ai",
-      "https://origin.eqing.tech/"
-    ],
-    "last_checked": "2026-04-28T19:58:26.275428+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://g4f.dev/api_key.html",
-    "backup": [
-      "https://www.fotor.com/",
-      "https://pika.art",
-      "https://ideogram.ai",
-      "https://www.uberduck.ai",
-      "https://origin.eqing.tech/"
-    ],
-    "last_checked": "2026-04-28T19:58:26.325725+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.riffusion.com",
-    "backup": [
-      "https://platform.openai.com",
-      "https://grok.com/chat",
-      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
-      "https://pika.art",
-      "https://platform.deepseek.com"
-    ],
-    "last_checked": "2026-04-28T19:58:26.706692+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://chat.deepseek.com",
-    "backup": [
-      "https://link.fuckicoding.com/",
-      "https://github.com/mfoud444/ollamafreeapi/",
-      "https://sharedchat.cn",
-      "https://openrouter.ai/rankings",
-      "https://site.eqing.tech/"
-    ],
-    "last_checked": "2026-04-28T19:58:26.797197+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://img.shields.io/badge/Free--AI-List-blue",
-    "backup": [
-      "https://www.ibm.com/products/watsonx-ai",
-      "https://site.eqing.tech/",
-      "https://huggingface.co/spaces/mteb/leaderboard",
-      "https://tatsu-lab.github.io/alpaca_eval/",
-      "https://yupp.ai/leaderboard"
-    ],
-    "last_checked": "2026-04-28T19:58:26.853974+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://www.phind.com",
-    "backup": [
-      "https://deepinfra.com/chat",
-      "https://www.uberduck.ai",
-      "https://huggingface.co/models",
-      "https://umint-ai.hf.space/",
-      "https://nocostai.vercel.app/"
-    ],
-    "last_checked": "2026-04-28T19:58:26.927086+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://ai.google.dev",
-    "backup": [
-      "https://huggingface.co/spaces/mteb/leaderboard",
-      "https://yupp.ai/leaderboard",
-      "https://sharedchat.cn",
-      "https://tatsu-lab.github.io/alpaca_eval/",
-      "https://grok.com/chat"
-    ],
-    "last_checked": "2026-04-28T19:58:27.180149+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://chatgpt.com",
-    "backup": [
-      "https://kiro.dev",
-      "https://www.anthropic.com/api",
-      "https://kimi.com",
-      "https://aichatgptfree.org/",
-      "https://character.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:27.266000+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://heck.ai",
-    "backup": [
-      "https://mirexa.vercel.app/",
-      "https://pi.ai",
-      "https://chat2.free2gpt.com/",
-      "https://stableaudio.com",
-      "https://openrouter.ai/docs"
-    ],
-    "last_checked": "2026-04-28T19:58:27.476922+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://chat.mistral.ai",
-    "backup": [
-      "https://app.lumioai.tech/",
-      "https://www.riffusion.com",
-      "https://sur.pollinations.ai/",
-      "https://ai.google.dev",
-      "https://pika.art"
-    ],
-    "last_checked": "2026-04-28T19:58:27.893903+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://img.shields.io/badge/Signup--Required-red",
-    "backup": [
-      "https://app.lumioai.tech/",
-      "https://aichatgptfree.org/",
-      "https://platform.deepseek.com",
       "https://chat.mistral.ai",
-      "https://nocostai.vercel.app/"
+      "https://platform.openai.com",
+      "https://www.riffusion.com"
     ],
-    "last_checked": "2026-04-28T19:58:27.948118+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://app.pixverse.ai",
-    "backup": [
-      "https://kiro.dev",
-      "https://site.eqing.tech/",
-      "https://origin.eqing.tech/",
-      "https://deepinfra.com/chat",
-      "https://chat.ai365vip.com/en"
-    ],
-    "last_checked": "2026-04-28T19:58:28.193346+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://writesonic.com/chat",
-    "backup": [
-      "https://www.ibm.com/products/watsonx-ai",
-      "https://img.shields.io/badge/License-MIT-brightgreen",
-      "https://openrouter.ai/docs",
-      "https://stableaudio.com",
-      "https://leonardo.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:28.382005+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://ai-sdk.dev",
-    "backup": [
-      "https://pika.art",
-      "https://openrouter.ai/rankings",
-      "https://www.phind.com",
-      "https://lobechat.com/",
-      "https://uncloseai.com/"
-    ],
-    "last_checked": "2026-04-28T19:58:28.485634+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://g4f.dev/",
-    "backup": [
-      "https://pika.art",
-      "https://leonardo.ai",
-      "https://gemini.google.com",
-      "https://free.netfly.top/",
-      "https://origin.eqing.tech/"
-    ],
-    "last_checked": "2026-04-28T19:58:28.529933+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://console.groq.com/playground",
-    "backup": [
-      "https://img.shields.io/badge/License-MIT-brightgreen",
-      "https://heck.ai",
-      "https://fireworks.ai",
-      "https://groq.com",
-      "https://deepinfra.com/chat"
-    ],
-    "last_checked": "2026-04-28T19:58:28.891442+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://pollinations.ai/",
-    "backup": [
-      "https://gemini.google.com",
-      "https://llm7.io/",
-      "https://leonardo.ai",
-      "https://fireworks.ai",
-      "https://ttsmp3.com"
-    ],
-    "last_checked": "2026-04-28T19:58:28.972829+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://tatsu-lab.github.io/alpaca_eval/",
-    "backup": [
-      "https://g4f.dev/api_key.html",
-      "https://sur.pollinations.ai/",
-      "https://gemini.google.com",
-      "https://yupp.ai/",
-      "https://writesonic.com/chat"
-    ],
-    "last_checked": "2026-04-28T19:58:29.042315+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://platform.deepseek.com",
-    "backup": [
-      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
-      "https://poe.com",
-      "https://img.shields.io/badge/Free--AI-List-blue",
-      "https://g4f.dev/api_key.html",
-      "https://pollinations.ai/"
-    ],
-    "last_checked": "2026-04-28T19:58:29.437241+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://perchance.org/wtr90dexsn",
-    "backup": [
-      "https://perchance.org/wtr90dexsn",
-      "https://fireworks.ai",
-      "https://pollinations.ai/",
-      "https://perplexity.ai",
-      "https://developer.puter.com/tutorials/free-unlimited-ai-api/"
-    ],
-    "last_checked": "2026-04-28T19:58:29.488312+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://pika.art",
-    "backup": [
-      "https://character.ai",
-      "https://www.meta.ai",
-      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
-      "https://llm7.io/",
-      "https://www.uberduck.ai"
-    ],
-    "last_checked": "2026-04-28T19:58:29.714933+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://elevenlabs.io",
-    "backup": [
-      "https://poe.com",
-      "https://site.eqing.tech/",
-      "https://leonardo.ai",
-      "https://perchance.org/wtr90dexsn",
-      "https://console.groq.com/playground"
-    ],
-    "last_checked": "2026-04-28T19:58:29.866703+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://img.shields.io/badge/License-MIT-brightgreen",
-    "backup": [
-      "https://kimi.com",
-      "https://ttsmp3.com",
-      "https://site.eqing.tech/",
-      "https://huggingface.co/spaces",
-      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI"
-    ],
-    "last_checked": "2026-04-28T19:58:29.928853+00:00",
+    "last_checked": "2026-04-28T21:43:56.923596+00:00",
     "status": "alive"
   },
   {
     "primary": "https://ollama.com",
     "backup": [
-      "https://ai.google.dev",
-      "https://leonardo.ai",
-      "https://llm7.io/",
-      "https://stableaudio.com",
-      "https://elevenlabs.io"
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://writesonic.com/chat",
+      "https://nocostai.vercel.app/",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://heck.ai"
     ],
-    "last_checked": "2026-04-28T19:58:29.951455+00:00",
+    "last_checked": "2026-04-28T21:43:56.945682+00:00",
     "status": "alive"
   },
   {
-    "primary": "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+    "primary": "https://artificialanalysis.ai/",
     "backup": [
-      "https://chat.ai365vip.com/en",
-      "https://ollama.com",
-      "https://aichatgptfree.org/",
-      "https://pi.ai",
-      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
-    ],
-    "last_checked": "2026-04-28T19:58:30.099624+00:00",
-    "status": "alive"
-  },
-  {
-    "primary": "https://claude.ai",
-    "backup": [
-      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
-      "https://www.bing.com/images/create",
+      "https://designer.microsoft.com",
+      "https://elevenlabs.io",
+      "https://fakeyou.com",
       "https://huggingface.co/models",
-      "https://github.com/mfoud444/ollamafreeapi/",
-      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI"
+      "https://platform.deepseek.com"
     ],
-    "last_checked": "2026-04-28T19:58:30.163249+00:00",
+    "last_checked": "2026-04-28T21:43:57.061550+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://mirexa.vercel.app/",
+    "backup": [
+      "https://app.lumioai.tech/",
+      "https://platform.openai.com",
+      "https://umint-ai.hf.space/",
+      "https://designer.microsoft.com",
+      "https://g4f.dev/docs/ready_to_use.html"
+    ],
+    "last_checked": "2026-04-28T21:43:57.117134+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://deepinfra.com/chat",
+    "backup": [
+      "https://fireworks.ai",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://huggingface.co/models",
+      "https://nocostai.vercel.app/",
+      "https://writesonic.com/chat"
+    ],
+    "last_checked": "2026-04-28T21:43:57.283510+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://pi.ai",
+    "backup": [
+      "https://yupp.ai/",
+      "https://ollama.com",
+      "https://chatgpt.com",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://github.com/mfoud444/ollamafreeapi/"
+    ],
+    "last_checked": "2026-04-28T21:43:57.445587+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://console.groq.com/playground",
+    "backup": [
+      "https://replicate.com",
+      "https://voicegenerator.io",
+      "https://app.lumioai.tech/",
+      "https://huggingface.co/models",
+      "https://nocostai.vercel.app/"
+    ],
+    "last_checked": "2026-04-28T21:43:57.851703+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://writesonic.com/chat",
+    "backup": [
+      "https://elevenlabs.io",
+      "https://theoldllm.vercel.app/",
+      "https://pi.ai",
+      "https://fakeyou.com",
+      "https://firefly.adobe.com"
+    ],
+    "last_checked": "2026-04-28T21:43:58.017968+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://sur.pollinations.ai/",
+    "backup": [
+      "https://gemini.google.com",
+      "https://replicate.com",
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://heck.ai",
+      "https://huggingface.co/spaces"
+    ],
+    "last_checked": "2026-04-28T21:43:58.152647+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://huggingface.co/spaces/mteb/leaderboard",
+    "backup": [
+      "https://writesonic.com/chat",
+      "https://huggingface.co/spaces",
+      "https://ollama.com",
+      "https://www.anthropic.com/api",
+      "https://freegpt.es/"
+    ],
+    "last_checked": "2026-04-28T21:43:58.325234+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.krea.ai",
+    "backup": [
+      "https://www.udio.com",
+      "https://www.ibm.com/products/watsonx-ai",
+      "https://leonardo.ai",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://theoldllm.vercel.app/"
+    ],
+    "last_checked": "2026-04-28T21:43:58.557235+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://img.shields.io/badge/Signup--Required-red",
+    "backup": [
+      "https://replicate.com",
+      "https://openrouter.ai/rankings",
+      "https://www.bing.com/images/create",
+      "https://pika.art",
+      "https://writesonic.com/chat"
+    ],
+    "last_checked": "2026-04-28T21:43:58.621354+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.phind.com",
+    "backup": [
+      "https://pi.ai",
+      "https://leonardo.ai",
+      "https://www.krea.ai",
+      "https://lobechat.com/",
+      "https://stableaudio.com"
+    ],
+    "last_checked": "2026-04-28T21:43:58.690938+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://llm7.io/",
+    "backup": [
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://www.udio.com",
+      "https://voicegenerator.io",
+      "https://img.shields.io/badge/Signup--Required-red",
+      "https://openrouter.ai/docs"
+    ],
+    "last_checked": "2026-04-28T21:43:58.807120+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://tatsu-lab.github.io/alpaca_eval/",
+    "backup": [
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://link.fuckicoding.com/",
+      "https://ollama.com",
+      "https://pollinations.ai/",
+      "https://uncloseai.com/"
+    ],
+    "last_checked": "2026-04-28T21:43:58.873652+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+    "backup": [
+      "https://lmarena.ai/",
+      "https://kiro.dev",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://stableaudio.com",
+      "https://yupp.ai/"
+    ],
+    "last_checked": "2026-04-28T21:43:58.997019+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://umint-ai.hf.space/",
+    "backup": [
+      "https://replicate.com",
+      "https://ideogram.ai",
+      "https://chat.mistral.ai",
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://www.uberduck.ai"
+    ],
+    "last_checked": "2026-04-28T21:43:59.110650+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://img.shields.io/badge/Free--AI-List-blue",
+    "backup": [
+      "https://lmarena.ai/",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://firefly.adobe.com",
+      "https://theoldllm.vercel.app/",
+      "https://perchance.org/wtr90dexsn"
+    ],
+    "last_checked": "2026-04-28T21:43:59.165588+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://runwayml.com/",
+    "backup": [
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://artificialanalysis.ai/",
+      "https://pika.art",
+      "https://pollinations.ai/",
+      "https://yupp.ai/"
+    ],
+    "last_checked": "2026-04-28T21:43:59.391234+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://freegpt.es/",
+    "backup": [
+      "https://pollinations.ai/",
+      "https://chat2.free2gpt.com/",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://www.together.ai",
+      "https://sharedchat.cn"
+    ],
+    "last_checked": "2026-04-28T21:43:59.673629+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://nocostai.vercel.app/",
+    "backup": [
+      "https://yupp.ai/leaderboard",
+      "https://www.udio.com",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://heck.ai"
+    ],
+    "last_checked": "2026-04-28T21:43:59.803951+00:00",
     "status": "alive"
   },
   {
     "primary": "https://www.bing.com/images/create",
     "backup": [
-      "https://chat2.free2gpt.com/",
-      "https://artificialanalysis.ai/",
-      "https://firefly.adobe.com",
-      "https://lobechat.com/",
+      "https://g4f.dev/api_key.html",
+      "https://chat.mistral.ai",
+      "https://site.eqing.tech/",
+      "https://chatgpt.com",
+      "https://pika.art"
+    ],
+    "last_checked": "2026-04-28T21:44:00.202671+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://yupp.ai/leaderboard",
+    "backup": [
+      "https://lmarena.ai/leaderboard",
+      "https://pollinations.ai/",
+      "https://chat.ai365vip.com/en",
+      "https://openrouter.ai/rankings",
+      "https://lmarena.ai/"
+    ],
+    "last_checked": "2026-04-28T21:44:00.334541+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://lmarena.ai/leaderboard",
+    "backup": [
+      "https://platform.deepseek.com",
+      "https://uncloseai.com/",
+      "https://fireworks.ai",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
+    ],
+    "last_checked": "2026-04-28T21:44:00.459184+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://vheer.com/",
+    "backup": [
+      "https://theoldllm.vercel.app/",
+      "https://nocostai.vercel.app/",
+      "https://fireworks.ai",
+      "https://umint-ai.hf.space/",
+      "https://www.krea.ai"
+    ],
+    "last_checked": "2026-04-28T21:44:00.647496+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+    "backup": [
+      "https://vheer.com/",
+      "https://character.ai",
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://free.netfly.top/"
+    ],
+    "last_checked": "2026-04-28T21:44:00.795033+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://huggingface.co/spaces",
+    "backup": [
+      "https://freegpt.es/",
+      "https://www.genmo.ai",
+      "https://groq.com",
+      "https://chat.deepseek.com",
+      "https://designer.microsoft.com"
+    ],
+    "last_checked": "2026-04-28T21:44:01.171408+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://app.pixverse.ai",
+    "backup": [
+      "https://platform.openai.com",
+      "https://openrouter.ai/rankings",
+      "https://ideogram.ai",
+      "https://console.groq.com/playground",
+      "https://chat.deepseek.com"
+    ],
+    "last_checked": "2026-04-28T21:44:01.378435+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://chat.ai365vip.com/en",
+    "backup": [
+      "https://www.udio.com",
+      "https://lmarena.ai/leaderboard",
+      "https://theoldllm.vercel.app/",
+      "https://ideogram.ai",
+      "https://chat.deepseek.com"
+    ],
+    "last_checked": "2026-04-28T21:44:01.462108+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.fotor.com/",
+    "backup": [
+      "https://g4f.dev/",
+      "https://free.netfly.top/",
+      "https://ttsmp3.com",
+      "https://pollinations.ai/",
+      "https://ollama.com"
+    ],
+    "last_checked": "2026-04-28T21:44:01.562765+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://theoldllm.vercel.app/",
+    "backup": [
+      "https://flowgpt.com/",
+      "https://perplexity.ai",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://aichatgptfree.org/",
+      "https://lmarena.ai/"
+    ],
+    "last_checked": "2026-04-28T21:44:01.640695+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://mirexa.vercel.app/",
+    "backup": [
+      "https://mirexa.vercel.app/",
+      "https://app.lumioai.tech/",
+      "https://ai.google.dev",
+      "https://runwayml.com/",
+      "https://ttsmp3.com"
+    ],
+    "last_checked": "2026-04-28T21:44:01.701434+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://free.netfly.top/",
+    "backup": [
+      "https://ai.google.dev",
+      "https://designer.microsoft.com",
+      "https://chat.mistral.ai",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
       "https://voicegenerator.io"
     ],
-    "last_checked": "2026-04-28T19:58:30.572872+00:00",
+    "last_checked": "2026-04-28T21:44:01.950557+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://img.shields.io/badge/Status-Active-green",
+    "backup": [
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://gemini.google.com",
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://ai.google.dev",
+      "https://link.fuckicoding.com/"
+    ],
+    "last_checked": "2026-04-28T21:44:02.005233+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://openrouter.ai/docs",
+    "backup": [
+      "https://mirexa.vercel.app/",
+      "https://fakeyou.com",
+      "https://artificialanalysis.ai/",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://runwayml.com/"
+    ],
+    "last_checked": "2026-04-28T21:44:02.496441+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://deepinfra.com/chat",
+    "backup": [
+      "https://deepinfra.com/chat",
+      "https://kiro.dev",
+      "https://theoldllm.vercel.app/",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
+    ],
+    "last_checked": "2026-04-28T21:44:08.462776+00:00",
     "status": "alive"
   },
   {
     "primary": "https://lobechat.com/",
     "backup": [
-      "https://runwayml.com/",
-      "https://vheer.com/",
-      "https://tatsu-lab.github.io/alpaca_eval/",
-      "https://www.fotor.com/",
-      "https://deepinfra.com/chat"
+      "https://character.ai",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://www.meta.ai",
+      "https://kiro.dev",
+      "https://nocostai.vercel.app/"
     ],
-    "last_checked": "2026-04-28T19:58:30.911435+00:00",
+    "last_checked": "2026-04-28T21:44:08.835702+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://g4f.dev/",
+    "backup": [
+      "https://writesonic.com/chat",
+      "https://free.netfly.top/",
+      "https://www.anthropic.com/api",
+      "https://ai.google.dev",
+      "https://freegpt.es/"
+    ],
+    "last_checked": "2026-04-28T21:44:08.884892+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://chat.mistral.ai",
+    "backup": [
+      "https://docs.puter.com/introduction/",
+      "https://g4f.dev/",
+      "https://artificialanalysis.ai/",
+      "https://vheer.com/",
+      "https://img.shields.io/badge/License-MIT-brightgreen"
+    ],
+    "last_checked": "2026-04-28T21:44:09.301124+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://origin.eqing.tech/",
+    "backup": [
+      "https://www.meta.ai",
+      "https://claude.ai",
+      "https://sharedchat.cn",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://chat.mistral.ai"
+    ],
+    "last_checked": "2026-04-28T21:44:09.939244+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.ibm.com/products/watsonx-ai",
+    "backup": [
+      "https://mirexa.vercel.app/",
+      "https://umint-ai.hf.space/",
+      "https://www.anthropic.com/api",
+      "https://chatgpt.com",
+      "https://runwayml.com/"
+    ],
+    "last_checked": "2026-04-28T21:44:10.078415+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://perchance.org/wtr90dexsn",
+    "backup": [
+      "https://flowgpt.com/",
+      "https://img.shields.io/badge/Signup--Required-red",
+      "https://yupp.ai/",
+      "https://character.ai",
+      "https://aichatgptfree.org/"
+    ],
+    "last_checked": "2026-04-28T21:44:10.127907+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://g4f.dev/api_key.html",
+    "backup": [
+      "https://platform.deepseek.com",
+      "https://lmarena.ai/",
+      "https://writesonic.com/chat",
+      "https://huggingface.co/spaces",
+      "https://vheer.com/"
+    ],
+    "last_checked": "2026-04-28T21:44:10.176979+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://chatgpt.com",
+    "backup": [
+      "https://chatgpt.com",
+      "https://www.bing.com/images/create",
+      "https://elevenlabs.io",
+      "https://groq.com",
+      "https://huggingface.co/spaces/mteb/leaderboard"
+    ],
+    "last_checked": "2026-04-28T21:44:10.243971+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://firefly.adobe.com",
+    "backup": [
+      "https://mirexa.vercel.app/",
+      "https://chat.deepseek.com",
+      "https://fireworks.ai",
+      "https://aichatgptfree.org/",
+      "https://chatgpt.com"
+    ],
+    "last_checked": "2026-04-28T21:44:10.424504+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://yupp.ai/",
+    "backup": [
+      "https://mirexa.vercel.app/",
+      "https://poe.com",
+      "https://gemini.google.com",
+      "https://freegpt.es/",
+      "https://heck.ai"
+    ],
+    "last_checked": "2026-04-28T21:44:10.495469+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://copilot.microsoft.com",
+    "backup": [
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://mirexa.vercel.app/",
+      "https://leonardo.ai",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://huggingface.co/spaces/mteb/leaderboard"
+    ],
+    "last_checked": "2026-04-28T21:44:10.565330+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://fireworks.ai",
+    "backup": [
+      "https://gemini.google.com",
+      "https://app.pixverse.ai",
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://sharedchat.cn",
+      "https://lmarena.ai/"
+    ],
+    "last_checked": "2026-04-28T21:44:10.966815+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.together.ai",
+    "backup": [
+      "https://claude.ai",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://platform.deepseek.com",
+      "https://kimi.com",
+      "https://free.netfly.top/"
+    ],
+    "last_checked": "2026-04-28T21:44:11.076108+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://designer.microsoft.com",
+    "backup": [
+      "https://www.riffusion.com",
+      "https://perplexity.ai",
+      "https://yupp.ai/leaderboard",
+      "https://flowgpt.com/",
+      "https://yupp.ai/"
+    ],
+    "last_checked": "2026-04-28T21:44:11.142792+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://developers.cloudflare.com/workers-ai",
+    "backup": [
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://claude.ai",
+      "https://console.groq.com/playground",
+      "https://www.uberduck.ai",
+      "https://freegpt.es/"
+    ],
+    "last_checked": "2026-04-28T21:44:11.272635+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://ai-sdk.dev",
+    "backup": [
+      "https://lmarena.ai/",
+      "https://docs.puter.com/introduction/",
+      "https://pika.art",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://firefly.adobe.com"
+    ],
+    "last_checked": "2026-04-28T21:44:11.406890+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://groq.com",
+    "backup": [
+      "https://chat.deepseek.com",
+      "https://img.shields.io/badge/Signup--Required-red",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://openrouter.ai/docs",
+      "https://vheer.com/"
+    ],
+    "last_checked": "2026-04-28T21:44:11.573379+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://link.fuckicoding.com/",
+    "backup": [
+      "https://elevenlabs.io",
+      "https://chat2.free2gpt.com/",
+      "https://yupp.ai/",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
+    ],
+    "last_checked": "2026-04-28T21:44:12.271191+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://pika.art",
+    "backup": [
+      "https://poe.com",
+      "https://deepinfra.com/chat",
+      "https://g4f.dev/",
+      "https://www.uberduck.ai",
+      "https://img.shields.io/badge/License-MIT-brightgreen"
+    ],
+    "last_checked": "2026-04-28T21:44:12.456341+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://kiro.dev",
+    "backup": [
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://www.anthropic.com/api",
+      "https://suno.com",
+      "https://huggingface.co/spaces",
+      "https://g4f.dev/api_key.html"
+    ],
+    "last_checked": "2026-04-28T21:44:12.512678+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://huggingface.co/models",
+    "backup": [
+      "https://uncloseai.com/",
+      "https://www.riffusion.com",
+      "https://yupp.ai/",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://app.pixverse.ai"
+    ],
+    "last_checked": "2026-04-28T21:44:12.681442+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://www.uberduck.ai",
+    "backup": [
+      "https://www.udio.com",
+      "https://link.fuckicoding.com/",
+      "https://runwayml.com/",
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://fireworks.ai"
+    ],
+    "last_checked": "2026-04-28T21:44:12.856193+00:00",
+    "status": "alive"
+  },
+  {
+    "primary": "https://platform.openai.com",
+    "backup": [
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://firefly.adobe.com",
+      "https://console.groq.com/playground",
+      "https://deepinfra.com/chat",
+      "https://chat.deepseek.com"
+    ],
+    "last_checked": "2026-04-28T21:44:12.916177+00:00",
     "status": "alive"
   }
 ]
