@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from scheduler import start_scheduler, refresh_registry
 from utils import get_random_active, get_all_alive
 from registry import load_registry
+from intelligence.orchestrator import run_intelligence
 
 
 @asynccontextmanager
@@ -65,3 +66,8 @@ def registry_stats():
         "dead": dead,
         "unknown": unknown,
     }
+
+
+@app.get("/intelligence", summary="Run full AI intelligence pipeline for XAUUSD")
+def intelligence():
+    return run_intelligence()
