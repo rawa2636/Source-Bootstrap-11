@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 import requests
 from utils import get_random_active
 
-TIMEOUT = 5
+TIMEOUT = 1
 
 
 def call_model(prompt: str) -> dict:
