@@ -2,7 +2,7 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript, plus a standalone Python FastAPI bootstrap service.
 
 ## Stack
 
@@ -15,6 +15,35 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
+
+## Bootstrap Service (`bootstrap/`)
+
+A standalone Python 3.11 + FastAPI service that loads AI source URLs from the `zebbern/no-cost-ai` GitHub README, builds a registry with primary/backup failover, and runs background health checks.
+
+### Files
+
+- `bootstrap/main.py` — FastAPI app, lifespan startup, all endpoints
+- `bootstrap/repo_loader.py` — Fetches and parses URLs from GitHub README
+- `bootstrap/registry.py` — JSON registry persistence (`data/registry.json`)
+- `bootstrap/health.py` — URL liveness check
+- `bootstrap/failover.py` — Primary → backup failover logic
+- `bootstrap/scheduler.py` — APScheduler jobs (refresh hourly, health sweep every 30s)
+- `bootstrap/utils.py` — `get_random_active()`, `get_all_alive()` helpers
+- `bootstrap/requirements.txt` — Python dependencies
+
+### Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/` | Health check |
+| GET | `/source` | Random active source URL |
+| GET | `/sources/alive` | All currently alive sources |
+| GET | `/registry` | Full registry dump |
+| GET | `/registry/stats` | Counts: total / alive / dead / unknown |
+
+### Workflow
+
+- **Bootstrap API** — `uvicorn main:app --host 0.0.0.0 --port 8000 --reload` (console output)
 
 ## Key Commands
 

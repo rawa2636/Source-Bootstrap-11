@@ -1,0 +1,1178 @@
+[
+  {
+    "primary": "https://mirexa.vercel.app/",
+    "backup": [
+      "https://uncloseai.com/",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://nocostai.vercel.app/",
+      "https://poe.com",
+      "https://www.genmo.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://ideogram.ai",
+    "backup": [
+      "https://llm7.io/",
+      "https://stableaudio.com",
+      "https://console.groq.com/playground",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://img.shields.io/badge/Signup--Required-red"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://llm7.io/",
+    "backup": [
+      "https://www.meta.ai",
+      "https://claude.ai",
+      "https://docs.puter.com/introduction/",
+      "https://ai.google.dev",
+      "https://ai-sdk.dev"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://elevenlabs.io",
+    "backup": [
+      "https://ideogram.ai",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://huggingface.co/spaces"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://voicegenerator.io",
+    "backup": [
+      "https://origin.eqing.tech/",
+      "https://claude.ai",
+      "https://pollinations.ai/",
+      "https://docs.puter.com/introduction/",
+      "https://huggingface.co/spaces"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.fotor.com/",
+    "backup": [
+      "https://character.ai",
+      "https://www.krea.ai",
+      "https://yupp.ai/",
+      "https://platform.deepseek.com",
+      "https://flowgpt.com/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://chat.mistral.ai",
+    "backup": [
+      "https://lmarena.ai/leaderboard",
+      "https://character.ai",
+      "https://platform.deepseek.com",
+      "https://www.together.ai",
+      "https://freegpt.es/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://umint-ai.hf.space/",
+    "backup": [
+      "https://writesonic.com/chat",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://ttsmp3.com",
+      "https://www.udio.com",
+      "https://github.com/mfoud444/ollamafreeapi/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.uberduck.ai",
+    "backup": [
+      "https://www.udio.com",
+      "https://huggingface.co/models",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://ai-sdk.dev",
+      "https://kimi.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://grok.com/chat",
+    "backup": [
+      "https://docs.puter.com/introduction/",
+      "https://freegpt.es/",
+      "https://chatgpt.com",
+      "https://lmarena.ai/leaderboard",
+      "https://stableaudio.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://img.shields.io/badge/License-MIT-brightgreen",
+    "backup": [
+      "https://www.krea.ai",
+      "https://ollama.com",
+      "https://fakeyou.com",
+      "https://ttsmp3.com",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://yupp.ai/",
+    "backup": [
+      "https://chat2.free2gpt.com/",
+      "https://mirexa.vercel.app/",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://site.eqing.tech/",
+      "https://perplexity.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://pollinations.ai/",
+    "backup": [
+      "https://kiro.dev",
+      "https://platform.openai.com",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://app.pixverse.ai",
+      "https://yupp.ai/leaderboard"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://ai-sdk.dev",
+    "backup": [
+      "https://app.lumioai.tech/",
+      "https://platform.openai.com",
+      "https://elevenlabs.io",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://docs.puter.com/introduction/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.krea.ai",
+    "backup": [
+      "https://www.uberduck.ai",
+      "https://heck.ai",
+      "https://replicate.com",
+      "https://pi.ai",
+      "https://www.genmo.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://poe.com",
+    "backup": [
+      "https://huggingface.co/spaces",
+      "https://ollama.com",
+      "https://yupp.ai/",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "https://www.uberduck.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://designer.microsoft.com",
+    "backup": [
+      "https://firefly.adobe.com",
+      "https://platform.deepseek.com",
+      "https://claude.ai",
+      "https://runwayml.com/",
+      "https://huggingface.co/models"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.anthropic.com/api",
+    "backup": [
+      "https://kiro.dev",
+      "https://uncloseai.com/",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://www.riffusion.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://g4f.dev/api_key.html",
+    "backup": [
+      "https://fireworks.ai",
+      "https://heck.ai",
+      "https://console.groq.com/playground",
+      "https://origin.eqing.tech/",
+      "https://groq.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.bing.com/images/create",
+    "backup": [
+      "https://www.krea.ai",
+      "https://lobechat.com/",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://chatgpt.com",
+      "https://heck.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://app.lumioai.tech/",
+    "backup": [
+      "https://chatgpt.com",
+      "https://aichatgptfree.org/",
+      "https://platform.deepseek.com",
+      "https://ideogram.ai",
+      "https://voicegenerator.io"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://stableaudio.com",
+    "backup": [
+      "https://sharedchat.cn",
+      "https://perchance.org/wtr90dexsn",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://replicate.com",
+      "https://img.shields.io/badge/License-MIT-brightgreen"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://g4f.dev/",
+    "backup": [
+      "https://fakeyou.com",
+      "https://groq.com",
+      "https://flowgpt.com/",
+      "https://console.groq.com/playground",
+      "https://replicate.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://copilot.microsoft.com",
+    "backup": [
+      "https://lobechat.com/",
+      "https://www.bing.com/images/create",
+      "https://sur.pollinations.ai/",
+      "https://ttsmp3.com",
+      "https://leonardo.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://github.com/mfoud444/ollamafreeapi/",
+    "backup": [
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://huggingface.co/models",
+      "https://g4f.dev/",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "https://pika.art"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://docs.puter.com/introduction/",
+    "backup": [
+      "https://www.krea.ai",
+      "https://writesonic.com/chat",
+      "https://ai.google.dev",
+      "https://g4f.dev/",
+      "https://app.lumioai.tech/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://free.netfly.top/",
+    "backup": [
+      "https://g4f.dev/api_key.html",
+      "https://umint-ai.hf.space/",
+      "https://uncloseai.com/",
+      "https://elevenlabs.io",
+      "https://nocostai.vercel.app/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+    "backup": [
+      "https://lobechat.com/",
+      "https://pika.art",
+      "https://copilot.microsoft.com",
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://fireworks.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://app.pixverse.ai",
+    "backup": [
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://platform.deepseek.com",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+      "https://voicegenerator.io",
+      "https://www.bing.com/images/create"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.genmo.ai",
+    "backup": [
+      "https://www.together.ai",
+      "https://ttsmp3.com",
+      "https://artificialanalysis.ai/",
+      "https://voicegenerator.io",
+      "https://poe.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.together.ai",
+    "backup": [
+      "https://site.eqing.tech/",
+      "https://openrouter.ai/rankings",
+      "https://artificialanalysis.ai/",
+      "https://umint-ai.hf.space/",
+      "https://g4f.dev/docs/ready_to_use.html"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://console.groq.com/playground",
+    "backup": [
+      "https://replicate.com",
+      "https://www.uberduck.ai",
+      "https://platform.deepseek.com",
+      "https://aichatgptfree.org/",
+      "https://deepinfra.com/chat"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://img.shields.io/badge/Status-Active-green",
+    "backup": [
+      "https://grok.com/chat",
+      "https://www.anthropic.com/api",
+      "https://leonardo.ai",
+      "https://huggingface.co/models",
+      "https://vheer.com/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://fakeyou.com",
+    "backup": [
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://lmarena.ai/leaderboard",
+      "https://chat.ai365vip.com/en",
+      "https://www.uberduck.ai",
+      "https://stableaudio.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://link.fuckicoding.com/",
+    "backup": [
+      "https://freegpt.es/",
+      "https://perchance.org/wtr90dexsn",
+      "https://flowgpt.com/",
+      "https://suno.com",
+      "https://yupp.ai/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://g4f.dev/docs/ready_to_use.html",
+    "backup": [
+      "https://ai.google.dev",
+      "https://runwayml.com/",
+      "https://yupp.ai/",
+      "https://artificialanalysis.ai/",
+      "https://www.fotor.com/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://gemini.google.com",
+    "backup": [
+      "https://stableaudio.com",
+      "https://leonardo.ai",
+      "https://lobechat.com/",
+      "https://www.genmo.ai",
+      "https://firefly.adobe.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://leonardo.ai",
+    "backup": [
+      "https://runwayml.com/",
+      "https://writesonic.com/chat",
+      "https://mirexa.vercel.app/",
+      "https://chat.mistral.ai",
+      "https://freegpt.es/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+    "backup": [
+      "https://lobechat.com/",
+      "https://www.meta.ai",
+      "https://copilot.microsoft.com",
+      "https://kimi.com",
+      "https://lmarena.ai/leaderboard"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://site.eqing.tech/",
+    "backup": [
+      "https://chatgpt.com",
+      "https://perchance.org/wtr90dexsn",
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://openrouter.ai/docs"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://img.shields.io/badge/Signup--Required-red",
+    "backup": [
+      "https://chat.ai365vip.com/en",
+      "https://lmarena.ai/leaderboard",
+      "https://www.udio.com",
+      "https://www.together.ai",
+      "https://app.pixverse.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://ollama.com",
+    "backup": [
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+      "https://www.uberduck.ai",
+      "https://pi.ai",
+      "https://origin.eqing.tech/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://platform.deepseek.com",
+    "backup": [
+      "https://www.genmo.ai",
+      "https://sharedchat.cn",
+      "https://yupp.ai/",
+      "https://lmarena.ai/leaderboard",
+      "https://tatsu-lab.github.io/alpaca_eval/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://pi.ai",
+    "backup": [
+      "https://perplexity.ai",
+      "https://www.genmo.ai",
+      "https://console.groq.com/playground",
+      "https://firefly.adobe.com",
+      "https://img.shields.io/badge/Signup--Required-red"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://pika.art",
+    "backup": [
+      "https://writesonic.com/chat",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://lmarena.ai/leaderboard",
+      "https://chatgpt.com",
+      "https://g4f.dev/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://uncloseai.com/",
+    "backup": [
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://firefly.adobe.com",
+      "https://theoldllm.vercel.app/",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://www.riffusion.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://artificialanalysis.ai/",
+    "backup": [
+      "https://ideogram.ai",
+      "https://grok.com/chat",
+      "https://img.shields.io/badge/Signup--Required-red",
+      "https://www.anthropic.com/api",
+      "https://writesonic.com/chat"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://claude.ai",
+    "backup": [
+      "https://suno.com",
+      "https://yupp.ai/",
+      "https://www.genmo.ai",
+      "https://freegpt.es/",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://openrouter.ai/docs",
+    "backup": [
+      "https://g4f.dev/api_key.html",
+      "https://platform.openai.com",
+      "https://gemini.google.com",
+      "https://sur.pollinations.ai/",
+      "https://img.shields.io/badge/Status-Active-green"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://lmarena.ai/",
+    "backup": [
+      "https://groq.com",
+      "https://www.fotor.com/",
+      "https://theoldllm.vercel.app/",
+      "https://huggingface.co/models",
+      "https://uncloseai.com/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://ttsmp3.com",
+    "backup": [
+      "https://lobechat.com/",
+      "https://lmarena.ai/",
+      "https://platform.deepseek.com",
+      "https://uncloseai.com/",
+      "https://mirexa.vercel.app/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://writesonic.com/chat",
+    "backup": [
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://flowgpt.com/",
+      "https://g4f.dev/api_key.html",
+      "https://perplexity.ai",
+      "https://chat2.free2gpt.com/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://platform.openai.com",
+    "backup": [
+      "https://replicate.com",
+      "https://chat.deepseek.com",
+      "https://umint-ai.hf.space/",
+      "https://www.ibm.com/products/watsonx-ai",
+      "https://suno.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://huggingface.co/spaces",
+    "backup": [
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://www.udio.com",
+      "https://chat.ai365vip.com/en",
+      "https://umint-ai.hf.space/",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://lobechat.com/",
+    "backup": [
+      "https://copilot.microsoft.com",
+      "https://artificialanalysis.ai/",
+      "https://www.anthropic.com/api",
+      "https://chat.ai365vip.com/en",
+      "https://openrouter.ai/rankings"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.riffusion.com",
+    "backup": [
+      "https://stableaudio.com",
+      "https://deepinfra.com/chat",
+      "https://fireworks.ai",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://huggingface.co/spaces/mteb/leaderboard"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.meta.ai",
+    "backup": [
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://www.bing.com/images/create",
+      "https://vheer.com/",
+      "https://lobechat.com/",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://sharedchat.cn",
+    "backup": [
+      "https://developers.cloudflare.com/workers-ai",
+      "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+      "https://openrouter.ai/docs",
+      "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+      "https://chat.deepseek.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard",
+    "backup": [
+      "https://docs.puter.com/introduction/",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://ttsmp3.com",
+      "https://mirexa.vercel.app/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://perchance.org/wtr90dexsn",
+    "backup": [
+      "https://yupp.ai/",
+      "https://docs.puter.com/introduction/",
+      "https://flowgpt.com/",
+      "https://app.pixverse.ai",
+      "https://aichatgptfree.org/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://kimi.com",
+    "backup": [
+      "https://gemini.google.com",
+      "https://ai-sdk.dev",
+      "https://chat.deepseek.com",
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://img.shields.io/badge/License-MIT-brightgreen"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://img.shields.io/badge/Free--AI-List-blue",
+    "backup": [
+      "https://suno.com",
+      "https://runwayml.com/",
+      "https://pollinations.ai/",
+      "https://voicegenerator.io",
+      "https://huggingface.co/models"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://fireworks.ai",
+    "backup": [
+      "https://firefly.adobe.com",
+      "https://freegpt.es/",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://ideogram.ai",
+      "https://origin.eqing.tech/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.udio.com",
+    "backup": [
+      "https://kiro.dev",
+      "https://chatgpt.com",
+      "https://perplexity.ai",
+      "https://sharedchat.cn",
+      "https://sur.pollinations.ai/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://openrouter.ai/rankings",
+    "backup": [
+      "https://platform.openai.com",
+      "https://www.uberduck.ai",
+      "https://chat.deepseek.com",
+      "https://www.ibm.com/products/watsonx-ai",
+      "https://ai-sdk.dev"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+    "backup": [
+      "https://deepinfra.com/chat",
+      "https://chatgpt.com",
+      "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard",
+      "https://huggingface.co/spaces",
+      "https://poe.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://runwayml.com/",
+    "backup": [
+      "https://app.lumioai.tech/",
+      "https://freegpt.es/",
+      "https://huggingface.co/spaces",
+      "https://site.eqing.tech/",
+      "https://lmarena.ai/leaderboard"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://aichatgptfree.org/",
+    "backup": [
+      "https://lmarena.ai/leaderboard",
+      "https://www.together.ai",
+      "https://elevenlabs.io",
+      "https://img.shields.io/badge/License-MIT-brightgreen",
+      "https://yupp.ai/leaderboard"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://huggingface.co/models",
+    "backup": [
+      "https://poe.com",
+      "https://firefly.adobe.com",
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://www.anthropic.com/api",
+      "https://www.meta.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://flowgpt.com/",
+    "backup": [
+      "https://yupp.ai/leaderboard",
+      "https://ideogram.ai",
+      "https://developer.puter.com/tutorials/free-unlimited-ai-api/",
+      "https://voicegenerator.io",
+      "https://huggingface.co/models"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://sur.pollinations.ai/",
+    "backup": [
+      "https://www.genmo.ai",
+      "https://perplexity.ai",
+      "https://chat2.free2gpt.com/",
+      "https://huggingface.co/spaces",
+      "https://g4f.dev/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://character.ai",
+    "backup": [
+      "https://artificialanalysis.ai/",
+      "https://www.anthropic.com/api",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://docs.puter.com/introduction/",
+      "https://chatgpt.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://developers.cloudflare.com/workers-ai",
+    "backup": [
+      "https://sur.pollinations.ai/",
+      "https://replicate.com",
+      "https://console.groq.com/playground",
+      "https://character.ai",
+      "https://chat.ai365vip.com/en"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://ai.google.dev",
+    "backup": [
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://lmarena.ai/",
+      "https://aichatgptfree.org/",
+      "https://designer.microsoft.com",
+      "https://ai-sdk.dev"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://suno.com",
+    "backup": [
+      "https://fireworks.ai",
+      "https://ai-sdk.dev",
+      "https://uncloseai.com/",
+      "https://pi.ai",
+      "https://chat.deepseek.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://kiro.dev",
+    "backup": [
+      "https://developers.cloudflare.com/workers-ai",
+      "https://g4f.dev/api_key.html",
+      "https://site.eqing.tech/",
+      "https://github.com/mfoud444/ollamafreeapi/",
+      "https://perchance.org/wtr90dexsn"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://freegpt.es/",
+    "backup": [
+      "https://ideogram.ai",
+      "https://designer.microsoft.com",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://ai.google.dev",
+      "https://www.udio.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://chat.deepseek.com",
+    "backup": [
+      "https://heck.ai",
+      "https://replicate.com",
+      "https://deepinfra.com/chat",
+      "https://pi.ai",
+      "https://www.ibm.com/products/watsonx-ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.ibm.com/products/watsonx-ai",
+    "backup": [
+      "https://deepinfra.com/chat",
+      "https://huggingface.co/spaces",
+      "https://gemini.google.com",
+      "https://www.udio.com",
+      "https://claude.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://huggingface.co/spaces/mteb/leaderboard",
+    "backup": [
+      "https://www.uberduck.ai",
+      "https://copilot.microsoft.com",
+      "https://pollinations.ai/",
+      "https://kimi.com",
+      "https://stableaudio.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://theoldllm.vercel.app/",
+    "backup": [
+      "https://artificialanalysis.ai/",
+      "https://app.lumioai.tech/",
+      "https://tatsu-lab.github.io/alpaca_eval/",
+      "https://ai.google.dev",
+      "https://site.eqing.tech/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://vheer.com/",
+    "backup": [
+      "https://elevenlabs.io",
+      "https://writesonic.com/chat",
+      "https://huggingface.co/spaces",
+      "https://replicate.com",
+      "https://lmarena.ai/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://deepinfra.com/chat",
+    "backup": [
+      "https://site.eqing.tech/",
+      "https://firefly.adobe.com",
+      "https://freegpt.es/",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://www.fotor.com/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://replicate.com",
+    "backup": [
+      "https://yupp.ai/leaderboard",
+      "https://pollinations.ai/",
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://chat.mistral.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://rovodevagents-beta.atlassian.net/wiki/external/OWEyMmMwZjllYjgyNDQzNjgyNWNiN2VhYjQ3MGY4MzI",
+    "backup": [
+      "https://huggingface.co/spaces/mteb/leaderboard",
+      "https://g4f.dev/",
+      "https://www.together.ai",
+      "https://img.shields.io/badge/Free--AI-List-blue",
+      "https://lmarena.ai/leaderboard"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://yupp.ai/leaderboard",
+    "backup": [
+      "https://perchance.org/wtr90dexsn",
+      "https://app.lumioai.tech/",
+      "https://www.uberduck.ai",
+      "https://elevenlabs.io",
+      "https://huggingface.co/spaces"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://firefly.adobe.com",
+    "backup": [
+      "https://designer.microsoft.com",
+      "https://nocostai.vercel.app/",
+      "https://app.lumioai.tech/",
+      "https://kiro.dev",
+      "https://docs.puter.com/introduction/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://chat.ai365vip.com/en",
+    "backup": [
+      "https://www.uberduck.ai",
+      "https://ttsmp3.com",
+      "https://huggingface.co/spaces",
+      "https://huggingface.co/models",
+      "https://www.phind.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://heck.ai",
+    "backup": [
+      "https://poe.com",
+      "https://copilot.microsoft.com",
+      "https://developers.cloudflare.com/workers-ai",
+      "https://platform.openai.com",
+      "https://app.lumioai.tech/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://origin.eqing.tech/",
+    "backup": [
+      "https://artificialanalysis.ai/",
+      "https://flowgpt.com/",
+      "https://umint-ai.hf.space/",
+      "https://www.fotor.com/",
+      "https://www.udio.com"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://nocostai.vercel.app/",
+    "backup": [
+      "https://groq.com",
+      "https://img.shields.io/badge/No--Signup--Required-darkgreen",
+      "https://yupp.ai/leaderboard",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://app.pixverse.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://www.phind.com",
+    "backup": [
+      "https://img.shields.io/badge/Status-Active-green",
+      "https://ai.google.dev",
+      "https://ollama.com",
+      "https://mirexa.vercel.app/",
+      "https://claude.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://groq.com",
+    "backup": [
+      "https://writesonic.com/chat",
+      "https://platform.openai.com",
+      "https://llm7.io/",
+      "https://poe.com",
+      "https://g4f.dev/"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://tatsu-lab.github.io/alpaca_eval/",
+    "backup": [
+      "https://chat.mistral.ai",
+      "https://www.udio.com",
+      "https://sharedchat.cn",
+      "https://platform.deepseek.com",
+      "https://ideogram.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://chat2.free2gpt.com/",
+    "backup": [
+      "https://docs.puter.com/introduction/",
+      "https://fakeyou.com",
+      "https://www.bing.com/images/create",
+      "https://chatgpt.com",
+      "https://pi.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://chatgpt.com",
+    "backup": [
+      "https://freegpt.es/",
+      "https://openrouter.ai/docs",
+      "https://kiro.dev",
+      "https://voicegenerator.io",
+      "https://huggingface.co/models"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://lmarena.ai/leaderboard",
+    "backup": [
+      "https://replicate.com",
+      "https://www.uberduck.ai",
+      "https://www.meta.ai",
+      "https://aichatgptfree.org/",
+      "https://chat.mistral.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  },
+  {
+    "primary": "https://perplexity.ai",
+    "backup": [
+      "https://yupp.ai/leaderboard",
+      "https://chat.ai365vip.com/en",
+      "https://www.udio.com",
+      "https://g4f.dev/docs/ready_to_use.html",
+      "https://www.meta.ai"
+    ],
+    "last_checked": null,
+    "status": "unknown"
+  }
+]
