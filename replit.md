@@ -31,6 +31,31 @@ A standalone Python 3.11 + FastAPI service that loads AI source URLs from the `z
 - `bootstrap/utils.py` — `get_random_active()`, `get_all_alive()` helpers
 - `bootstrap/requirements.txt` — Python dependencies
 
+### Intelligence Layer (`bootstrap/intelligence/`)
+
+| File | Purpose |
+|---|---|
+| `news_fetcher.py` | RSS news from Google News + Yahoo Finance + dynamic Bootstrap source |
+| `market_fetcher.py` | Live XAUUSD price via metals.live → gold-api.com failover |
+| `sentiment.py` | Keyword-based bullish/bearish gold sentiment scoring |
+| `correlation.py` | USD weakness + price momentum + volatility regime |
+| `predictor.py` | Weighted multi-factor signal: score ∈ [-1, 1] → BUY / SELL / HOLD |
+| `orchestrator.py` | Runs the full pipeline and returns unified result |
+
+### Architecture
+
+```
+Bootstrap (Sources + Failover)
+        ↓
+Data Ingestion (News + Market)
+        ↓
+AI Intelligence (Sentiment + Correlation)
+        ↓
+Predictive Fusion (XAUUSD Signal)
+        ↓
+REST API
+```
+
 ### Endpoints
 
 | Method | Path | Description |
@@ -40,6 +65,7 @@ A standalone Python 3.11 + FastAPI service that loads AI source URLs from the `z
 | GET | `/sources/alive` | All currently alive sources |
 | GET | `/registry` | Full registry dump |
 | GET | `/registry/stats` | Counts: total / alive / dead / unknown |
+| GET | `/intelligence` | Full pipeline: market + news + signal |
 
 ### Workflow
 
