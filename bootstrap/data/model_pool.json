@@ -1,0 +1,26 @@
+{
+  "updated_at": 1777840858.7734804,
+  "models": [
+    {
+      "url": "https://github.com/zukijourney/api-oss/",
+      "latency": 0.106,
+      "quality": 1.0,
+      "score": 6.911,
+      "status": 422
+    },
+    {
+      "url": "https://github.com/Lomusire",
+      "latency": 0.106,
+      "quality": 1.0,
+      "score": 6.88,
+      "status": 422
+    },
+    {
+      "url": "https://voidai.app/pricing",
+      "latency": 0.108,
+      "quality": 1.0,
+      "score": 6.755,
+      "status": 403
+    }
+  ]
+}

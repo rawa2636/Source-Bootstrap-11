@@ -18,6 +18,6 @@ def get_random_active() -> str | None:
 
 
 def get_all_alive() -> list[str]:
-    from health import check
+    """Return pre-checked alive sources from registry (no live HTTP calls)."""
     reg = load_registry()
-    return [e["primary"] for e in reg if check(e["primary"])]
+    return [e["primary"] for e in reg if e.get("status") == "alive"]

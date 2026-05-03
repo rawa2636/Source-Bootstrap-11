@@ -1,4 +1,10 @@
+"""
+Live XAUUSD spot fetcher with real, history-based volatility.
+"""
+
 import requests
+
+from intelligence import price_history
 
 GOLD_APIS = [
     "https://api.metals.live/v1/spot/gold",
@@ -35,9 +41,24 @@ def fetch_market() -> dict:
         result = fn()
         if result and result["price"] > 0:
             price = result["price"]
+            price_history.append_price(price, source=result["source"])
+
+            rv = price_history.realized_volatility_pct(window=30)
+            atr = price_history.atr_pct(window=30)
+
+            if rv is None:
+                volatility = 0.0
+                vol_status = "warming_up"
+            else:
+                volatility = round(rv, 6)
+                vol_status = "live"
+
             return {
                 "xauusd": price,
-                "volatility": round(abs(price % 10) / 10, 4),
+                "volatility": volatility,
+                "atr_pct": round(atr, 6) if atr is not None else None,
+                "volatility_status": vol_status,
+                "history_points": price_history.stats()["points"],
                 "source": result["source"],
                 "status": "live",
             }
@@ -45,6 +66,9 @@ def fetch_market() -> dict:
     return {
         "xauusd": 0,
         "volatility": 0,
+        "atr_pct": None,
+        "volatility_status": "error",
+        "history_points": price_history.stats()["points"],
         "source": "unavailable",
         "status": "error",
     }
