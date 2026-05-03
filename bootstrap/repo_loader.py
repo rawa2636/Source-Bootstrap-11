@@ -1,29 +1,30 @@
-import requests
 import re
+import requests
 
-REPO_RAW = "https://raw.githubusercontent.com/zebbern/no-cost-ai/main/README.md"
+from logging_config import get_logger
 
-URL_REGEX = r"(https?://[^\s)<>'\"]+)"
+log = get_logger("repo_loader")
+
+REPO_README = "https://raw.githubusercontent.com/zukixa/cool-ai-stuff/main/README.md"
+URL_REGEX = re.compile(r"https?://[^\s)\]\"']+")
+
 
 def load_repo_links() -> list[str]:
     try:
-        resp = requests.get(REPO_RAW, timeout=10)
+        resp = requests.get(REPO_README, timeout=10)
         resp.raise_for_status()
         text = resp.text
     except Exception as e:
-        print(f"[repo_loader] Failed to fetch README: {e}")
+        log.warning("failed to fetch README: %s", e)
         return []
 
-    links = re.findall(URL_REGEX, text)
-
-    clean = []
-    for link in links:
-        link = link.strip().rstrip(")")
-        if (
-            len(link) > 10
-            and "github.com/zebbern/no-cost-ai" not in link
-            and link.startswith("http")
-        ):
-            clean.append(link)
-
-    return list(set(clean))
+    urls = URL_REGEX.findall(text)
+    cleaned = []
+    seen = set()
+    for u in urls:
+        u = u.rstrip(".,;)]>")
+        if u in seen:
+            continue
+        seen.add(u)
+        cleaned.append(u)
+    return cleaned

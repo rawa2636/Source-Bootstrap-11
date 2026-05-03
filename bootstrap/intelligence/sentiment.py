@@ -1,3 +1,7 @@
+"""
+Sentiment analyzer — keyword-based, zero hallucination.
+"""
+
 BULLISH_GOLD = [
     "war", "crisis", "inflation", "geopolit", "sanction", "recession",
     "fed cut", "rate cut", "dollar weak", "uncertainty", "conflict",

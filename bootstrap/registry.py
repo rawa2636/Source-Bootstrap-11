@@ -1,17 +1,14 @@
-"""
-Registry — with fail_count tracking, auto-pruning of dead sources,
-compact JSON (no indent), and dirty-write optimization.
-"""
-import random
-import json
 import os
+import random
 from datetime import datetime, timezone
+
+from atomic_json import read_json, write_json
 
 DATA_PATH = os.path.join(os.path.dirname(__file__), "data", "registry.json")
 
-MAX_FAIL_BEFORE_PRUNE = 6      # prune after 6 consecutive failures
-MAX_SOURCES           = 60     # keep at most 60 sources (trimmed after rebuild)
-MAX_BACKUPS_PER_ENTRY = 3      # reduced from 5 to save space
+MAX_FAIL_BEFORE_PRUNE = 6
+MAX_SOURCES           = 60
+MAX_BACKUPS_PER_ENTRY = 3
 
 
 def build_registry(links: list[str]) -> list[dict]:
@@ -36,16 +33,12 @@ def build_registry(links: list[str]) -> list[dict]:
 
 
 def save_registry(registry: list[dict]) -> None:
-    os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-    with open(DATA_PATH, "w") as f:
-        json.dump(registry, f, separators=(",", ":"))   # compact — no indent
+    write_json(DATA_PATH, registry)
 
 
 def load_registry() -> list[dict]:
-    if not os.path.exists(DATA_PATH):
-        return []
-    with open(DATA_PATH) as f:
-        return json.load(f)
+    data = read_json(DATA_PATH, default=[])
+    return data if isinstance(data, list) else []
 
 
 def mark_checked(entry: dict, alive: bool) -> dict:
@@ -60,7 +53,6 @@ def mark_checked(entry: dict, alive: bool) -> dict:
 
 
 def prune_dead(registry: list[dict]) -> tuple[list[dict], int]:
-    """Remove sources that have failed MAX_FAIL_BEFORE_PRUNE consecutive times."""
     before = len(registry)
     kept   = [e for e in registry if e.get("fail_count", 0) < MAX_FAIL_BEFORE_PRUNE]
     return kept, before - len(kept)

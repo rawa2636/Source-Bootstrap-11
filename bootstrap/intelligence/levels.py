@@ -1,8 +1,38 @@
-import math
+"""
+Pivot, Fibonacci, and liquidity-zone calculator.
+
+Range estimate priority (highest first):
+  1. Real Wilder ATR(14) computed from gold daily OHLC (Yahoo `GC=F`)
+  2. Realized ATR from rolling tick history (`price_history`)
+  3. 0.85 % constant fallback (cold start)
+
+`range_source` in the response tells consumers which path was taken,
+so nothing in the system silently invents numbers.
+"""
+
+from intelligence import price_history
+from intelligence.macro_data import fetch_gold_ohlc, compute_atr_pct
+
+FALLBACK_DAILY_RANGE_PCT = 0.0085
+
+
+def _daily_range_pct() -> tuple[float, str]:
+    ohlc = fetch_gold_ohlc(60)
+    if ohlc:
+        atr = compute_atr_pct(ohlc, period=14)
+        if atr is not None and atr > 0:
+            return max(atr, 0.0015), "ohlc_atr14"
+
+    tick_atr = price_history.atr_pct(window=30)
+    if tick_atr is not None and tick_atr > 0:
+        return max(tick_atr, 0.0015), "tick_atr"
+
+    return FALLBACK_DAILY_RANGE_PCT, "fallback"
 
 
 def calculate_levels(price: float) -> dict:
-    daily_range = price * 0.0085
+    range_pct, range_source = _daily_range_pct()
+    daily_range = price * range_pct
 
     h = price + daily_range * 0.62
     l = price - daily_range * 0.38
@@ -60,4 +90,6 @@ def calculate_levels(price: float) -> dict:
         "psych_levels": psych_levels,
         "liquidity_zones": liquidity_zones,
         "daily_range_est": round(daily_range, 2),
+        "range_pct": round(range_pct, 6),
+        "range_source": range_source,
     }

@@ -16,7 +16,7 @@
     <div class="brand">
       <span class="brand-icon">◈</span>
       <span class="brand-name">XAUUSD</span>
-      <span class="brand-sub">Unified Intelligence Terminal</span>
+      <span class="brand-sub">Intelligence Terminal</span>
     </div>
     <div class="divider-v"></div>
     <div class="price-ticker">
@@ -25,18 +25,35 @@
       <span class="ticker-change" id="h-change"></span>
     </div>
   </div>
-
   <div class="topbar-center">
     <div class="signal-badge" id="h-signal-badge">
       <span class="badge-dot"></span>
       <span class="badge-dir" id="h-dir">LOADING</span>
     </div>
   </div>
-
   <div class="topbar-right">
-    <div id="trap-header" class="trap-header-alert" style="display:none">
-      ⚠ TRAP ALERT
+    <!-- Timing pill in header -->
+    <div class="timing-pill" id="timing-pill">
+      <span class="tp-dot" id="tp-dot"></span>
+      <span class="tp-state" id="tp-state">—</span>
     </div>
+    <div class="divider-v"></div>
+    <div class="mode-selector" id="mode-selector" title="Trading mode — changes ATR sizing, RR target, refresh cadence">
+      <span class="mode-label">MODE</span>
+      <select id="mode-select">
+        <option value="LONG">LONG</option>
+        <option value="DAILY" selected>DAILY</option>
+        <option value="MID">MID</option>
+        <option value="SCALP">SCALP</option>
+      </select>
+      <button id="mode-auto-btn" class="mode-auto-btn" title="Suggest a mode for the current regime">AUTO</button>
+    </div>
+    <div class="divider-v"></div>
+    <div class="ws-status" id="ws-status" title="Stream status">
+      <span class="ws-dot" id="ws-dot"></span>
+      <span class="ws-label" id="ws-label">WS</span>
+    </div>
+    <div class="divider-v"></div>
     <div class="market-status">
       <span class="live-dot" id="live-dot"></span>
       <span class="live-label">LIVE</span>
@@ -54,12 +71,12 @@
   <!-- ── LEFT PANEL ── -->
   <aside class="panel left-panel">
 
-    <!-- Unified Decision -->
+    <!-- Signal Card -->
     <section class="card signal-card" id="signal-card">
-      <div class="card-label">UNIFIED BRAIN DECISION</div>
+      <div class="card-label">LIVE SIGNAL</div>
       <div class="direction-display" id="direction">—</div>
       <div class="confidence-wrap">
-        <span class="conf-label">Fusion Confidence</span>
+        <span class="conf-label">Confidence</span>
         <div class="conf-bar-track">
           <div class="conf-bar-fill" id="conf-bar"></div>
         </div>
@@ -67,7 +84,7 @@
       </div>
       <div class="score-ring-wrap">
         <svg class="score-ring" viewBox="0 0 80 80">
-          <circle class="ring-bg"   cx="40" cy="40" r="32" stroke-width="6"/>
+          <circle class="ring-bg"  cx="40" cy="40" r="32" stroke-width="6"/>
           <circle class="ring-fill" id="ring-fill" cx="40" cy="40" r="32" stroke-width="6"
                   stroke-dasharray="201.1" stroke-dashoffset="201.1"/>
         </svg>
@@ -78,101 +95,130 @@
       </div>
     </section>
 
-    <!-- Agent Brain Panel -->
-    <section class="card agents-card">
-      <div class="card-label">BRAIN AGENTS</div>
-      <div class="agent-row" id="ag-orderflow">
-        <div class="ag-header">
-          <span class="ag-icon">⟳</span>
-          <span class="ag-name">OrderFlow</span>
-          <span class="ag-label" id="ag-of-label">—</span>
-        </div>
-        <div class="ag-bar-track"><div class="ag-bar-fill" id="ag-of-bar"></div></div>
-        <span class="ag-score" id="ag-of-score">—</span>
+    <!-- Market Intent Drivers -->
+    <section class="card drivers-card">
+      <div class="card-label">MARKET INTENT <span class="drivers-count" id="drivers-count"></span></div>
+      <div class="drivers-list" id="drivers-list">
+        <div class="driver-loading">Analyzing intent…</div>
       </div>
-      <div class="agent-row" id="ag-trap">
-        <div class="ag-header">
-          <span class="ag-icon">⚠</span>
-          <span class="ag-name">Trap Engine</span>
-          <span class="ag-label" id="ag-tr-label">—</span>
-        </div>
-        <div class="ag-bar-track"><div class="ag-bar-fill" id="ag-tr-bar" style="background:#ff3b5c"></div></div>
-        <span class="ag-score" id="ag-tr-score">—</span>
-      </div>
-      <div class="agent-row" id="ag-macro">
-        <div class="ag-header">
-          <span class="ag-icon">⬡</span>
-          <span class="ag-name">Macro</span>
-          <span class="ag-label" id="ag-ma-label">—</span>
-        </div>
-        <div class="ag-bar-track"><div class="ag-bar-fill" id="ag-ma-bar"></div></div>
-        <span class="ag-score" id="ag-ma-score">—</span>
-      </div>
-      <!-- Component score breakdown -->
-      <div class="component-breakdown" id="comp-scores"></div>
     </section>
 
-    <!-- Trap Alert Card -->
-    <section class="card trap-card" id="trap-card" style="display:none">
-      <div class="card-label">⚠ TRAP DETECTION</div>
-      <div class="trap-type" id="trap-type">—</div>
-      <div class="trap-reasons" id="trap-reasons"></div>
+    <!-- Learning State -->
+    <section class="card learning-card">
+      <div class="card-label">SELF-LEARNING MEMORY</div>
+      <div class="learning-grid">
+        <div class="learn-metric">
+          <div class="learn-bar-wrap">
+            <div class="learn-bar-track">
+              <div class="learn-bar-fill" id="acc-bar"></div>
+            </div>
+          </div>
+          <div class="learn-labels">
+            <span class="learn-key">Model Accuracy</span>
+            <span class="learn-val" id="acc-val">—</span>
+          </div>
+        </div>
+        <div class="learn-row">
+          <span class="learn-key">Predictions</span>
+          <span class="learn-val mono" id="acc-total">—</span>
+        </div>
+        <div class="learn-row">
+          <span class="learn-key">Last Signal</span>
+          <span class="learn-val" id="acc-last">—</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Order Parameters -->
+    <!-- Trading Levels -->
     <section class="card trade-levels-card">
-      <div class="card-label">EXECUTION PARAMETERS</div>
-      <div class="trade-row entry-row">
-        <span class="tl-icon">⬤</span>
-        <span class="tl-key">Entry</span>
-        <span class="tl-val mono" id="tl-entry">—</span>
+      <div class="card-label">ORDER PARAMETERS</div>
+
+      <!-- Entry zone with lock meter -->
+      <div class="trade-zone" id="zone-entry">
+        <div class="trade-row entry-row">
+          <span class="tl-icon">⬤</span>
+          <span class="tl-key">Entry</span>
+          <span class="tl-val mono" id="tl-entry">—</span>
+        </div>
+        <div class="zone-meter">
+          <div class="zm-track">
+            <div class="zm-fill" id="zm-entry-fill"></div>
+            <div class="zm-lock-line" title="Lock threshold 90%"></div>
+          </div>
+          <div class="zm-bottom">
+            <span class="zm-pct" id="zm-entry-pct">—%</span>
+            <span class="zm-status" id="zm-entry-status">—</span>
+          </div>
+        </div>
       </div>
+
       <div class="trade-row sl-row">
         <span class="tl-icon">✕</span>
         <span class="tl-key">Stop Loss</span>
         <span class="tl-val mono sl" id="tl-sl">—</span>
       </div>
-      <div class="trade-row">
-        <span class="tl-icon">◎</span>
-        <span class="tl-key">TP 1</span>
-        <span class="tl-val mono tp" id="tl-tp1">—</span>
+
+      <!-- TP1 zone with lock meter -->
+      <div class="trade-zone" id="zone-tp1">
+        <div class="trade-row tp1-row">
+          <span class="tl-icon">◎</span>
+          <span class="tl-key">TP 1</span>
+          <span class="tl-val mono tp" id="tl-tp1">—</span>
+        </div>
+        <div class="zone-meter">
+          <div class="zm-track">
+            <div class="zm-fill" id="zm-tp1-fill"></div>
+            <div class="zm-lock-line"></div>
+          </div>
+          <div class="zm-bottom">
+            <span class="zm-pct" id="zm-tp1-pct">—%</span>
+            <span class="zm-status" id="zm-tp1-status">—</span>
+          </div>
+        </div>
       </div>
-      <div class="trade-row">
-        <span class="tl-icon">◉</span>
-        <span class="tl-key">TP 2</span>
-        <span class="tl-val mono tp" id="tl-tp2">—</span>
+
+      <!-- TP2 zone with lock meter -->
+      <div class="trade-zone" id="zone-tp2">
+        <div class="trade-row tp2-row">
+          <span class="tl-icon">◉</span>
+          <span class="tl-key">TP 2</span>
+          <span class="tl-val mono tp" id="tl-tp2">—</span>
+        </div>
+        <div class="zone-meter">
+          <div class="zm-track">
+            <div class="zm-fill" id="zm-tp2-fill"></div>
+            <div class="zm-lock-line"></div>
+          </div>
+          <div class="zm-bottom">
+            <span class="zm-pct" id="zm-tp2-pct">—%</span>
+            <span class="zm-status" id="zm-tp2-status">—</span>
+          </div>
+        </div>
       </div>
-      <div class="trade-row">
-        <span class="tl-icon">●</span>
-        <span class="tl-key">TP 3</span>
-        <span class="tl-val mono tp" id="tl-tp3">—</span>
+
+      <!-- TP3 zone with lock meter -->
+      <div class="trade-zone" id="zone-tp3">
+        <div class="trade-row tp3-row">
+          <span class="tl-icon">●</span>
+          <span class="tl-key">TP 3</span>
+          <span class="tl-val mono tp" id="tl-tp3">—</span>
+        </div>
+        <div class="zone-meter">
+          <div class="zm-track">
+            <div class="zm-fill" id="zm-tp3-fill"></div>
+            <div class="zm-lock-line"></div>
+          </div>
+          <div class="zm-bottom">
+            <span class="zm-pct" id="zm-tp3-pct">—%</span>
+            <span class="zm-status" id="zm-tp3-status">—</span>
+          </div>
+        </div>
       </div>
+
       <div class="rr-badge">
         <span class="rr-label">Risk / Reward</span>
         <span class="rr-val" id="rr-val">— : 1</span>
       </div>
-    </section>
-
-    <!-- Risk Management -->
-    <section class="card risk-card">
-      <div class="card-label">RISK MANAGEMENT</div>
-      <div class="risk-row">
-        <span class="risk-key">Position Size</span>
-        <span class="risk-val mono" id="risk-size">—</span>
-      </div>
-      <div class="risk-row">
-        <span class="risk-key">Risk %</span>
-        <span class="risk-val mono" id="risk-pct">—</span>
-      </div>
-      <div class="risk-row">
-        <span class="risk-key">Drawdown Today</span>
-        <span class="risk-val mono" id="risk-dd">—</span>
-      </div>
-      <div class="risk-row">
-        <span class="risk-key">Trades Today</span>
-        <span class="risk-val mono" id="risk-trades">—</span>
-      </div>
-      <div class="risk-status" id="risk-status">—</div>
     </section>
 
     <!-- Adaptive Weights -->
@@ -204,10 +250,89 @@
       </div>
     </section>
 
+    <!-- Macro Pillars (v3.3 / v3.4) -->
+    <section class="card macro-card">
+      <div class="card-label">MACRO PILLARS <span class="macro-contrib" id="macro-contrib">—</span></div>
+      <div class="macro-grid">
+        <div class="macro-cell" id="m-dxy">
+          <div class="m-key">DXY</div>
+          <div class="m-val" id="m-dxy-val">—</div>
+          <div class="m-chg" id="m-dxy-chg">—</div>
+        </div>
+        <div class="macro-cell" id="m-tnx">
+          <div class="m-key">10Y Yield</div>
+          <div class="m-val" id="m-tnx-val">—</div>
+          <div class="m-chg" id="m-tnx-chg">—</div>
+        </div>
+        <div class="macro-cell" id="m-vix">
+          <div class="m-key">VIX</div>
+          <div class="m-val" id="m-vix-val">—</div>
+          <div class="m-chg" id="m-vix-chg">—</div>
+        </div>
+        <div class="macro-cell" id="m-atr">
+          <div class="m-key">Gold ATR14%</div>
+          <div class="m-val" id="m-atr-val">—</div>
+          <div class="m-chg" id="m-atr-src">—</div>
+        </div>
+      </div>
+      <div class="macro-tags">
+        <span class="m-tag" id="m-yield-sig">Yield: —</span>
+        <span class="m-tag" id="m-risk-reg">Risk: —</span>
+      </div>
+    </section>
+
+    <!-- Backtest Snapshot (v3.4) -->
+    <section class="card backtest-card">
+      <div class="bt-header">
+        <div class="card-label" style="margin-bottom:0">BACKTEST · 2Y</div>
+        <button id="bt-run-btn" class="bt-run-btn" title="Run a fresh backtest for the active mode">RUN</button>
+      </div>
+      <div class="bt-status" id="bt-status">No run yet — press RUN</div>
+      <div class="bt-grid" id="bt-grid" style="display:none">
+        <div class="bt-cell"><span class="bt-key">Trades</span><span class="bt-val" id="bt-trades">—</span></div>
+        <div class="bt-cell"><span class="bt-key">Win Rate</span><span class="bt-val" id="bt-wr">—</span></div>
+        <div class="bt-cell"><span class="bt-key">Total R</span><span class="bt-val" id="bt-totalr">—</span></div>
+        <div class="bt-cell"><span class="bt-key">Profit Factor</span><span class="bt-val" id="bt-pf">—</span></div>
+        <div class="bt-cell"><span class="bt-key">Max DD</span><span class="bt-val" id="bt-dd">—</span></div>
+        <div class="bt-cell"><span class="bt-key">Expectancy R</span><span class="bt-val" id="bt-exp">—</span></div>
+      </div>
+    </section>
+
   </aside>
 
   <!-- ── MIDDLE PANEL ── -->
   <main class="panel mid-panel">
+
+    <!-- ★ PRE-MOVE TIMING LAYER ★ -->
+    <section class="card timing-card" id="timing-card">
+      <div class="timing-header">
+        <div class="card-label" style="margin-bottom:0">PRE-MOVE TIMING LAYER</div>
+        <div class="timing-badge" id="timing-badge">—</div>
+      </div>
+      <div class="timing-body">
+        <!-- Pressure gauge -->
+        <div class="pressure-wrap">
+          <div class="pressure-label-row">
+            <span class="pressure-label">Energy Accumulation</span>
+            <span class="pressure-pct" id="pressure-pct">0%</span>
+          </div>
+          <div class="pressure-track">
+            <div class="pressure-fill" id="pressure-fill"></div>
+            <div class="pressure-threshold t30" title="Building threshold"></div>
+            <div class="pressure-threshold t65" title="Imminent threshold"></div>
+          </div>
+          <div class="pressure-zones">
+            <span class="pz calm">CALM</span>
+            <span class="pz building">BUILDING</span>
+            <span class="pz imminent">IMMINENT</span>
+          </div>
+        </div>
+        <!-- Three signals -->
+        <div class="timing-signals" id="timing-signals"></div>
+        <!-- ETA -->
+        <div class="timing-eta" id="timing-eta"></div>
+      </div>
+    </section>
 
     <!-- Price + Sparkline -->
     <section class="card price-card">
@@ -230,12 +355,7 @@
       <div class="liq-table-wrap">
         <table class="liq-table">
           <thead>
-            <tr>
-              <th>Level</th>
-              <th>Price</th>
-              <th>Distance</th>
-              <th>Strength</th>
-            </tr>
+            <tr><th>Level</th><th>Price</th><th>Distance</th><th>Strength</th></tr>
           </thead>
           <tbody id="liq-body"></tbody>
         </table>
@@ -250,20 +370,54 @@
 
     <!-- Pivot Points -->
     <section class="card pivot-card">
-      <div class="card-label">PIVOT POINTS <span class="pivot-sub">(Daily)</span></div>
+      <div class="card-label">PIVOT POINTS  <span class="pivot-sub">(Daily)</span></div>
       <div class="pivot-grid" id="pivot-grid"></div>
-    </section>
-
-    <!-- Fusion Reasons -->
-    <section class="card reasons-card">
-      <div class="card-label">BRAIN DECISION CHAIN</div>
-      <div class="reasons-list" id="reasons-list"></div>
     </section>
 
   </main>
 
   <!-- ── RIGHT PANEL ── -->
   <aside class="panel right-panel">
+
+    <!-- ★ TRAP DETECTOR ★ -->
+    <section class="card trap-card" id="trap-card">
+      <div class="trap-header">
+        <div class="card-label" style="margin-bottom:0">TRAP & LIQUIDITY DETECTOR</div>
+        <div class="trap-danger-badge" id="trap-danger">SCANNING…</div>
+      </div>
+      <div class="trap-summary" id="trap-summary">Analyzing market structure…</div>
+      <div class="trap-alerts" id="trap-alerts"></div>
+    </section>
+
+    <!-- COT — Smart Money Positioning (v3.3) -->
+    <section class="card cot-card" id="cot-card">
+      <div class="cot-header">
+        <div class="card-label" style="margin-bottom:0">COT · SMART MONEY</div>
+        <div class="cot-tilt-badge" id="cot-tilt">—</div>
+      </div>
+      <div class="cot-date" id="cot-date">Awaiting weekly report…</div>
+      <div class="cot-bars">
+        <div class="cot-row">
+          <span class="cot-row-key">Large Specs (Net)</span>
+          <span class="cot-row-val mono" id="cot-spec-net">—</span>
+        </div>
+        <div class="cot-bar-track">
+          <div class="cot-bar-fill cot-bar-long"  id="cot-spec-long-bar"></div>
+          <div class="cot-bar-fill cot-bar-short" id="cot-spec-short-bar"></div>
+        </div>
+        <div class="cot-row">
+          <span class="cot-row-key">Commercials (Net)</span>
+          <span class="cot-row-val mono" id="cot-comm-net">—</span>
+        </div>
+        <div class="cot-bar-track">
+          <div class="cot-bar-fill cot-bar-long"  id="cot-comm-long-bar"></div>
+          <div class="cot-bar-fill cot-bar-short" id="cot-comm-short-bar"></div>
+        </div>
+      </div>
+      <div class="cot-interp" id="cot-interp">—</div>
+    </section>
+
+    <!-- News -->
     <section class="card news-card">
       <div class="news-header">
         <div class="card-label">LIVE NEWS FEED <span id="news-badge" class="news-badge"></span></div>
@@ -274,8 +428,10 @@
         </div>
       </div>
       <div class="news-stats" id="news-stats"></div>
+      <div id="divergence-alert" class="divergence-card" style="display:none"></div>
       <div class="news-feed" id="news-feed"></div>
     </section>
+
   </aside>
 
 </div>
@@ -284,7 +440,7 @@
 <footer class="statusbar">
   <span id="last-update">Initializing…</span>
   <span class="status-sep">·</span>
-  <span id="status-msg">Connecting to intelligence streams</span>
+  <span id="status-msg">Connecting to data streams</span>
 </footer>
 
 <script src="/ui/app.js"></script>
