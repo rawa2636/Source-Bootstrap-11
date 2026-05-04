@@ -1,25 +1,25 @@
 {
-  "updated_at": 1777855603.8931174,
+  "updated_at": 1777857230.618257,
   "models": [
     {
-      "url": "https://github.com/zukijourney",
-      "latency": 0.128,
+      "url": "https://github.com/snowby666/poe-api-wrapper",
+      "latency": 0.108,
       "quality": 1.0,
-      "score": 5.768,
+      "score": 6.768,
       "status": 422
     },
     {
-      "url": "https://github.com/Lomusire",
-      "latency": 0.134,
+      "url": "https://github.com/acattoXD",
+      "latency": 0.158,
       "quality": 1.0,
-      "score": 5.508,
+      "score": 4.734,
       "status": 422
     },
     {
-      "url": "https://helixmind.online/#pricing",
-      "latency": 0.149,
+      "url": "https://voidai.app/pricing",
+      "latency": 0.161,
       "quality": 1.0,
-      "score": 5.007,
+      "score": 4.637,
       "status": 403
     }
   ]

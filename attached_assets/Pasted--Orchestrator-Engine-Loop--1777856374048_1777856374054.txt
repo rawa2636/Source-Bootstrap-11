@@ -1,0 +1,361 @@
+فيما يلي هندسة معمارية مكتملة + كود جاهز يطوّر مشروعك ليعمل كـ عقل واحد:
+Orchestrator + Engine Loop + Memory (Redis) + WebSocket + Self-Optimizing Weights + Backtester داخل نفس المنظومة.
+الكود مكمّل لحزمتك الحالية ولا يكسرها.
+
+
+---
+
+🧠 مخطط الطبقات (مختصر)
+
+Adapter → Validator → Agents → Fusion(Weights) → Risk → Execution
+                     ↓
+                 Memory (Redis)
+                     ↓
+          Orchestrator (decision state)
+                     ↓
+       Engine Loop (every 2s) → WebSocket
+                     ↓
+            Backtester / Trainer
+
+
+---
+
+⚙️ إضافات المتطلبات
+
+# requirements.txt (أضف)
+aioredis==2.0.1
+numpy==1.26.4
+
+
+---
+
+🔐 الإعدادات
+
+# app/config.py (إضافة)
+REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+
+ENGINE_INTERVAL = 2  # seconds
+WS_INTERVAL = 1
+
+# أوزان أولية قابلة للتعلّم
+FUSION_WEIGHTS = {
+    "base": 0.4,
+    "orderflow": 0.25,
+    "macro": 0.2,
+    "trap": 0.15
+}
+
+WEIGHTS_LR = 0.05  # learning rate
+
+
+---
+
+🧠 1) Memory Layer (Redis)
+
+# app/core/memory_redis.py
+import json, time
+import aioredis
+from app.config import REDIS_URL
+
+redis = None
+
+async def init_redis():
+    global redis
+    redis = await aioredis.from_url(REDIS_URL, decode_responses=True)
+
+async def set_json(key, value):
+    await redis.set(key, json.dumps(value))
+
+async def get_json(key):
+    v = await redis.get(key)
+    return json.loads(v) if v else None
+
+async def push_history(key, value, limit=200):
+    pipe = redis.pipeline()
+    pipe.lpush(key, json.dumps(value))
+    pipe.ltrim(key, 0, limit-1)
+    await pipe.execute()
+
+async def get_history(key, n=200):
+    items = await redis.lrange(key, 0, n-1)
+    return [json.loads(x) for x in items]
+
+async def set_weights(w):
+    await set_json("fusion:weights", w)
+
+async def get_weights(default):
+    w = await get_json("fusion:weights")
+    return w if w else default
+
+
+---
+
+⚖️ 2) Fusion مع أوزان ديناميكية
+
+# app/core/fusion.py (استبدل)
+from app.config import FUSION_WEIGHTS
+from app.core.memory_redis import get_weights
+
+def clamp(x): return max(0.0, min(1.0, x))
+
+async def fuse(p, orderflow, trap, macro, penalty):
+    w = await get_weights(FUSION_WEIGHTS)
+
+    base = p.confidence
+    of = orderflow["score"]
+    ma = macro["macro_score"]
+    tr = trap["trap_score"]
+
+    conf = (w["base"]*base + w["orderflow"]*of + w["macro"]*ma - w["trap"]*tr) - penalty
+    conf = clamp(conf)
+
+    if conf > 0.7:
+        action = "BUY" if p.signal == "BUY" else "SELL" if p.signal == "SELL" else "WAIT"
+    else:
+        action = "WAIT"
+
+    reason = [
+        f"base:{base:.2f}",
+        f"of:{of:.2f}",
+        f"macro:{ma:.2f}",
+        f"trap:{tr:.2f}",
+        f"pen:{penalty:.2f}"
+    ]
+    return action, conf, reason
+
+
+---
+
+🧠 3) Orchestrator (العقل + الاستقرار + الذاكرة)
+
+# app/core/orchestrator.py
+import time
+from app.adapters.external_platform import fetch_platform
+from app.core.validator import validate
+from app.agents.orderflow import run_orderflow
+from app.agents.trap import run_trap
+from app.agents.macro import run_macro
+from app.core.fusion import fuse
+from app.core.risk import compute_risk
+from app.core.execution import execute
+from app.core.memory_redis import set_json, push_history
+
+_last_action = None
+
+def stabilize(action, conf):
+    global _last_action
+    if _last_action and conf < 0.6:
+        return _last_action
+    _last_action = action
+    return action
+
+async def run_cycle():
+    p = await fetch_platform()
+    penalty, flags = validate(p)
+
+    of = run_orderflow(p)
+    tr = run_trap(p)
+    ma = run_macro(p)
+
+    action, conf, reason = await fuse(p, of, tr, ma, penalty)
+    action = stabilize(action, conf)
+
+    risk = compute_risk(conf, tr["trap_score"])
+    exec_result = execute(action, risk, p.price)
+
+    decision = {
+        "ts": time.time(),
+        "price": p.price,
+        "platform_signal": p.signal,
+        "action": action,
+        "confidence": conf,
+        "reason": reason + flags,
+        "agents": {"orderflow": of, "trap": tr, "macro": ma},
+        "risk": risk,
+        "execution": exec_result
+    }
+
+    await set_json("state:last", decision)
+    await push_history("state:history", decision)
+    return decision
+
+async def get_last():
+    from app.core.memory_redis import get_json
+    return await get_json("state:last")
+
+
+---
+
+🔄 4) Engine Loop (يعمل باستمرار)
+
+# app/services/engine.py
+import asyncio
+from app.config import ENGINE_INTERVAL
+from app.core.orchestrator import run_cycle
+
+async def start_engine():
+    while True:
+        try:
+            await run_cycle()
+        except Exception as e:
+            print("Engine Error:", e)
+        await asyncio.sleep(ENGINE_INTERVAL)
+
+
+---
+
+🌐 5) WebSocket بث حي
+
+# app/services/stream.py
+from fastapi import WebSocket
+import asyncio
+from app.config import WS_INTERVAL
+from app.core.orchestrator import get_last
+
+async def stream(ws: WebSocket):
+    await ws.accept()
+    while True:
+        data = await get_last()
+        if data:
+            await ws.send_json(data)
+        await asyncio.sleep(WS_INTERVAL)
+
+
+---
+
+🚀 6) API + Startup
+
+# app/main.py (استبدل/حدّث)
+from fastapi import FastAPI, WebSocket
+import asyncio
+from app.services.engine import start_engine
+from app.services.stream import stream
+from app.core.orchestrator import get_last
+from app.core.memory_redis import init_redis
+
+app = FastAPI()
+
+@app.on_event("startup")
+async def startup():
+    await init_redis()
+    asyncio.create_task(start_engine())
+
+@app.get("/decision")
+async def decision():
+    return await get_last()
+
+@app.websocket("/live")
+async def live(ws: WebSocket):
+    await stream(ws)
+
+
+---
+
+🧪 7) Backtester داخل نفس المنظومة
+
+# app/services/backtester.py
+import asyncio
+from app.core.fusion import fuse
+from app.core.validator import validate
+from app.agents.orderflow import run_orderflow
+from app.agents.trap import run_trap
+from app.agents.macro import run_macro
+
+async def run_backtest(dataset):
+    results = []
+    for p in dataset:
+        penalty, _ = validate(p)
+        of = run_orderflow(p)
+        tr = run_trap(p)
+        ma = run_macro(p)
+        action, conf, _ = await fuse(p, of, tr, ma, penalty)
+
+        results.append({
+            "price": p.price,
+            "action": action,
+            "confidence": conf
+        })
+    return results
+
+
+---
+
+🧠 8) Self-Learning (تعديل الأوزان تلقائيًا)
+
+# app/services/trainer.py
+from app.core.memory_redis import get_weights, set_weights
+from app.config import FUSION_WEIGHTS, WEIGHTS_LR
+
+def clamp(x): return max(0.0, min(1.0, x))
+
+async def update_weights(feedback):
+    # feedback: {"profit": +1/-1, "features": {"base":..,"of":..,"macro":..,"trap":..}}
+    w = await get_weights(FUSION_WEIGHTS)
+
+    sign = 1 if feedback["profit"] > 0 else -1
+    f = feedback["features"]
+
+    w["base"]      = clamp(w["base"]      + WEIGHTS_LR * sign * f["base"])
+    w["orderflow"] = clamp(w["orderflow"] + WEIGHTS_LR * sign * f["of"])
+    w["macro"]     = clamp(w["macro"]     + WEIGHTS_LR * sign * f["macro"])
+    w["trap"]      = clamp(w["trap"]      - WEIGHTS_LR * sign * f["trap"])
+
+    # إعادة التطبيع
+    s = sum(w.values())
+    for k in w: w[k] /= s
+
+    await set_weights(w)
+    return w
+
+
+---
+
+⚡ 9) تحسينات مباشرة (موصّى بها)
+
+Order Book حقيقي: استبدل proxy في orderflow.py
+
+Exit Logic:
+
+
+# trailing + partial TP (مثال سريع)
+def exit_logic(entry, price, tp1, sl):
+    if price >= tp1:
+        return "PARTIAL_TP"
+    if price <= sl:
+        return "STOP"
+    return "HOLD"
+
+Caching Layers: احتفظ بآخر features في Redis (features:last)
+
+Circuit Breaker: إذا تعددت الأخطاء، أوقف التنفيذ مؤقتًا
+
+
+
+---
+
+🧩 النتيجة
+
+النظام يعمل كعقل واحد مستمر
+
+قرار موحّد + ذاكرة + بث حي
+
+أوزان تتعلّم ذاتيًا
+
+نفس المنظومة تدعم Backtesting + Live
+
+
+
+---
+
+▶️ التشغيل
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+# WS: ws://localhost:8000/live
+# API: http://localhost:8000/decision
+
+
+---
+
+إذا أردت المرحلة التالية:
+ربط Order Book حقيقي + قياس انزلاق التنفيذ + لوحة Dashboard للأداء الحي.

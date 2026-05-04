@@ -261,63 +261,90 @@ function renderSignalCard(signal) {
   document.getElementById("ring-val").textContent = score.toFixed(2);
 }
 
-// ── PRE-MOVE TIMING LAYER ──
+// ── PRE-MOVE TIMING (header pill only) ──
 function renderTiming(timing) {
   if (!timing) return;
+  const state = timing.state || "CALM";
+  const pill  = document.getElementById("timing-pill");
+  if (pill) {
+    pill.className = "timing-pill " + state;
+    const tpState = document.getElementById("tp-state");
+    const tpDot   = document.getElementById("tp-dot");
+    if (tpState) tpState.textContent = state;
+    if (tpDot)   tpDot.className     = "tp-dot " + state;
+  }
+}
 
-  const { state, eta, pressure, accelerating, components, data_points } = timing;
+// ── SMART MONEY RADAR ──
+function renderSmartMoney(sm) {
+  if (!sm) return;
 
-  // Header pill
-  const pill = document.getElementById("timing-pill");
-  pill.className = "timing-pill " + state;
-  document.getElementById("tp-state").textContent = state;
-  document.getElementById("tp-dot").className     = "tp-dot " + state;
+  const bias  = sm.bias  || "NEUTRAL";
+  const state = sm.state || "CALM";
+  const energy = sm.energy || 0;
 
-  // Badge
-  const badge = document.getElementById("timing-badge");
-  badge.textContent = state;
-  badge.className   = "timing-badge " + state;
+  // Bias badge
+  const badge = document.getElementById("sm-bias-badge");
+  if (badge) { badge.textContent = bias; badge.className = "sm-bias-badge " + bias; }
+
+  // Card state glow
+  const card = document.getElementById("sm-card");
+  if (card) card.className = "card sm-card " + state;
+
+  // 3 metrics
+  const flowEl = document.getElementById("sm-flow");
+  if (flowEl) { flowEl.textContent = sm.institutional_flow || "—"; flowEl.className = "sm-metric-val " + (sm.institutional_flow || "NEUTRAL"); }
+  setEl("sm-liquidity",  sm.liquidity_status || "—");
+  setEl("sm-vol-delta",  sm.volume_delta     || "—");
+
+  // Sweep banner
+  const banner = document.getElementById("sm-sweep-banner");
+  if (banner) {
+    if (sm.sweep_detected) {
+      banner.style.display = "";
+      banner.className = "sm-sweep-banner " + (sm.sweep_direction || "");
+      setEl("sm-sweep-icon",  sm.sweep_direction === "BULLISH" ? "🐂" : "🐻");
+      setEl("sm-sweep-text",  (sm.sweep_type || "SWEEP").replace(/_/g, " "));
+      setEl("sm-sweep-level", sm.sweep_level ? "$" + fmt(sm.sweep_level) : "");
+    } else {
+      banner.style.display = "none";
+    }
+  }
+
+  // COT row
+  setEl("sm-cot-bias", sm.cot_bias || "—");
+  const alignEl = document.getElementById("sm-cot-align");
+  if (alignEl) {
+    alignEl.textContent = sm.cot_alignment || "";
+    alignEl.className   = "sm-cot-align " + (sm.cot_alignment || "");
+  }
+  const obTag = document.getElementById("sm-ob-tag");
+  if (obTag) obTag.style.display = sm.order_block_active ? "" : "none";
+
+  // Signal list
+  const sigList = document.getElementById("sm-signals-list");
+  if (sigList) {
+    const sigs = sm.signals || [];
+    if (sigs.length === 0) {
+      sigList.innerHTML = '<div class="sm-signal-empty">Scanning for institutional footprints…</div>';
+    } else {
+      sigList.innerHTML = sigs.map(s => {
+        const isBull = /bullish|accumul|buyers|COT.*LONG|delta POS|absorbed|demand/i.test(s) || s.startsWith("✓");
+        const isBear = /bearish|distrib|sellers|short|SELL|delta NEG|rejected|supply|⚠/i.test(s);
+        const cls = isBull ? "bull" : isBear ? "bear" : "";
+        return `<div class="sm-signal-item ${cls}"><span class="sm-sig-dot"></span>${esc(s)}</div>`;
+      }).join("");
+    }
+  }
 
   // Pressure bar
-  const pct = Math.round((pressure || 0) * 100);
-  const fill = document.getElementById("pressure-fill");
-  fill.style.width      = pct + "%";
-  fill.className        = "pressure-fill " + state;
-  document.getElementById("pressure-pct").textContent = pct + "%";
-
-  // Three component signals
-  const comp = components || {};
-  const signals = [
-    { key: "news_velocity",        label: "News Velocity",        icon: "📰" },
-    { key: "volatility_expansion", label: "Vol. Expansion",       icon: "⚡" },
-    { key: "sentiment_shift",      label: "Sentiment Shift",      icon: "🧠" },
-  ];
-
-  document.getElementById("timing-signals").innerHTML = signals.map(s => {
-    const val  = comp[s.key] || 0;
-    const pct  = Math.round(val * 100);
-    const cls  = pct > 60 ? "hot" : pct > 30 ? "warm" : "cool";
-    return `
-      <div class="ts-row">
-        <span class="ts-icon">${s.icon}</span>
-        <span class="ts-label">${s.label}</span>
-        <div class="ts-track">
-          <div class="ts-fill ${cls}" style="width:${pct}%"></div>
-        </div>
-        <span class="ts-val">${pct}%</span>
-      </div>`;
-  }).join("");
-
-  // ETA + acceleration
-  const accelTag = accelerating
-    ? `<span class="accel-tag">↑ accelerating</span>` : "";
-  const dpTag = `<span class="dp-tag">${data_points} data points</span>`;
-  document.getElementById("timing-eta").innerHTML =
-    `<span class="eta-label">ETA:</span> <span class="eta-val">${eta}</span> ${accelTag} ${dpTag}`;
-
-  // Timing card glow
-  const card = document.getElementById("timing-card");
-  card.className = "card timing-card " + state;
+  const pct  = Math.round(energy * 100);
+  const fill = document.getElementById("sm-strength-fill");
+  if (fill) {
+    fill.style.width = pct + "%";
+    fill.className   = "sm-strength-fill " + state;
+  }
+  setEl("sm-strength-pct", pct + "%");
 }
 
 // ── TRAP & LIQUIDITY DETECTOR ──
@@ -403,15 +430,33 @@ function renderLearningState(signal) {
   lastEl.className   = "learn-val" + (!lr ? "" : lr === "correct" ? " correct" : " incorrect");
 }
 
-// ── Trade Levels ──
+// ── Trade Levels — unified from decision execution (mode-aware) ──
 function renderTradeLevels(signal) {
-  const tps = signal?.take_profit || [];
-  setEl("tl-entry", signal?.entry     ? "$" + fmt(signal.entry)     : "—");
-  setEl("tl-sl",    signal?.stop_loss ? "$" + fmt(signal.stop_loss) : "—");
+  // Decision execution is mode-aware (SL/TP calibrated to LONG/DAILY/MID/SCALP)
+  const exec = _decisionCache?.execution;
+  const action = exec?.action || signal?.direction || "WAIT";
+
+  const entry  = exec?.entry      || signal?.entry;
+  const sl     = exec?.stop_loss  || signal?.stop_loss;
+  const tps    = (exec?.take_profits?.length ? exec.take_profits : null)
+                 || signal?.take_profit || [];
+  const rr     = exec?.rr_1       || signal?.risk_reward;
+  const mode   = _decisionCache?.active_mode || _activeMode || "D1";
+
+  setEl("tl-entry", entry ? "$" + fmt(entry) : "—");
+  setEl("tl-sl",    sl    ? "$" + fmt(sl)    : "—");
   setEl("tl-tp1",   tps[0] ? "$" + fmt(tps[0]) : "—");
   setEl("tl-tp2",   tps[1] ? "$" + fmt(tps[1]) : "—");
   setEl("tl-tp3",   tps[2] ? "$" + fmt(tps[2]) : "—");
-  setEl("rr-val",   signal?.risk_reward ? signal.risk_reward + " : 1" : "— : 1");
+  setEl("rr-val",   rr != null ? rr + " : 1" : "— : 1");
+
+  // Color SL/TP labels by action direction
+  const slEl = document.getElementById("tl-sl");
+  if (slEl) slEl.style.color = action === "BUY" ? "#ff7b8a" : action === "SELL" ? "#00d084" : "";
+
+  // Show mode tag next to entry if available
+  const entryEl = document.getElementById("tl-entry");
+  if (entryEl && mode) entryEl.title = "Mode: " + mode;
 }
 
 // ── Zone Confidence (Entry / TP1 / TP2 / TP3 — locks at >= 90%) ──
@@ -888,7 +933,10 @@ async function setMode(newMode) {
       return false;
     }
     _activeMode = newMode;
-    document.getElementById("status-msg").textContent = "Active mode → " + newMode;
+    document.getElementById("status-msg").textContent =
+      "Mode → " + newMode + " · recalculating entry/SL/TP…";
+    // ★ Re-fetch decision with new mode to update trade levels + smart money + consensus
+    setTimeout(() => fetchDecision(), 200);
     return true;
   } catch (e) {
     if (sel) sel.value = prev;
@@ -993,7 +1041,53 @@ async function fetchDecision() {
     if (!res.ok) return;
     _decisionCache = await res.json();
     renderConsensus(_decisionCache);
+    renderSmartMoney(_decisionCache.smart_money);
+    // Update trade levels with mode-aware execution
+    renderTradeLevels(lastData?.signal || {});
+    // Sync header signal badge + confidence from decision fusion
+    _syncSignalFromDecision(_decisionCache);
   } catch (_) {}
+}
+
+function _syncSignalFromDecision(d) {
+  if (!d) return;
+  const final   = d.final || {};
+  const action  = final.action;
+  const conf    = final.confidence;
+  const exec    = d.execution || {};
+  const mode    = d.active_mode || _activeMode;
+
+  // Update header badge action if we have a clear decision
+  if (action && action !== "WAIT" && conf > 0.65) {
+    const badge = document.getElementById("h-signal-badge");
+    if (badge) { badge.className = "signal-badge " + action; }
+    const hDir  = document.getElementById("h-dir");
+    if (hDir)   hDir.textContent = action;
+  }
+
+  // Update confidence bar from fused confidence (more accurate than base signal)
+  if (conf != null) {
+    const bar = document.getElementById("conf-bar");
+    if (bar) {
+      bar.style.width      = Math.round(conf * 100) + "%";
+      bar.style.background = dirColor(action || "WAIT");
+    }
+    const val = document.getElementById("conf-val");
+    if (val) val.textContent = Math.round(conf * 100) + "%";
+  }
+
+  // Show active mode timeframe in status
+  const sm = d.status_msg;
+  if (!sm) {
+    const modesMap = { W1: "LONG", D1: "DAILY", H4: "MID", H4_intensive: "SCALP" };
+    const modeName = modesMap[mode] || mode;
+    const tier     = d.fusion?.confidence_tier || "";
+    const execStat = exec.status === "EXECUTED" ? `Entry $${fmt(exec.entry)}` : "WAIT";
+    const el = document.getElementById("status-msg");
+    if (el && !wsConnected) {
+      el.textContent = `${modeName} mode · ${tier} confidence · ${execStat}`;
+    }
+  }
 }
 
 function renderConsensus(d) {
@@ -1074,11 +1168,11 @@ function renderConsensus(d) {
   }
 }
 
-// Start polling /decision every 30s after initial load
+// Poll /decision every 10s — drives Smart Money Radar + Trade Levels + Consensus
 (function startConsensusPolling() {
   const init = () => {
     fetchDecision();
-    _decisionTimer = setInterval(fetchDecision, 30000);
+    _decisionTimer = setInterval(fetchDecision, 10000);
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

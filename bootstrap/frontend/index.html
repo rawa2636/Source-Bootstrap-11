@@ -304,34 +304,67 @@
   <!-- ── MIDDLE PANEL ── -->
   <main class="panel mid-panel">
 
-    <!-- ★ PRE-MOVE TIMING LAYER ★ -->
-    <section class="card timing-card" id="timing-card">
-      <div class="timing-header">
-        <div class="card-label" style="margin-bottom:0">PRE-MOVE TIMING LAYER</div>
-        <div class="timing-badge" id="timing-badge">—</div>
+    <!-- ★ SMART MONEY RADAR ★ -->
+    <section class="card sm-card CALM" id="sm-card">
+      <div class="sm-header">
+        <div class="card-label" style="margin-bottom:0">SMART MONEY RADAR</div>
+        <div class="sm-bias-badge NEUTRAL" id="sm-bias-badge">SCANNING</div>
       </div>
-      <div class="timing-body">
-        <!-- Pressure gauge -->
-        <div class="pressure-wrap">
-          <div class="pressure-label-row">
-            <span class="pressure-label">Energy Accumulation</span>
-            <span class="pressure-pct" id="pressure-pct">0%</span>
-          </div>
-          <div class="pressure-track">
-            <div class="pressure-fill" id="pressure-fill"></div>
-            <div class="pressure-threshold t30" title="Building threshold"></div>
-            <div class="pressure-threshold t65" title="Imminent threshold"></div>
-          </div>
-          <div class="pressure-zones">
-            <span class="pz calm">CALM</span>
-            <span class="pz building">BUILDING</span>
-            <span class="pz imminent">IMMINENT</span>
-          </div>
+
+      <!-- 3 key metrics -->
+      <div class="sm-metrics-row">
+        <div class="sm-metric">
+          <div class="sm-metric-label">INST. FLOW</div>
+          <div class="sm-metric-val NEUTRAL" id="sm-flow">—</div>
         </div>
-        <!-- Three signals -->
-        <div class="timing-signals" id="timing-signals"></div>
-        <!-- ETA -->
-        <div class="timing-eta" id="timing-eta"></div>
+        <div class="sm-metric">
+          <div class="sm-metric-label">LIQUIDITY</div>
+          <div class="sm-metric-val" id="sm-liquidity">—</div>
+        </div>
+        <div class="sm-metric">
+          <div class="sm-metric-label">VOL DELTA</div>
+          <div class="sm-metric-val" id="sm-vol-delta">—</div>
+        </div>
+      </div>
+
+      <!-- Sweep Detection Banner -->
+      <div class="sm-sweep-banner" id="sm-sweep-banner" style="display:none">
+        <span class="sm-sweep-icon" id="sm-sweep-icon">⚡</span>
+        <div class="sm-sweep-info">
+          <span class="sm-sweep-type" id="sm-sweep-text">STOP HUNT</span>
+          <span class="sm-sweep-level" id="sm-sweep-level"></span>
+        </div>
+      </div>
+
+      <!-- COT + Order Block row -->
+      <div class="sm-cot-row">
+        <span class="sm-cot-label">COT</span>
+        <span class="sm-cot-val" id="sm-cot-bias">—</span>
+        <span class="sm-cot-align" id="sm-cot-align"></span>
+        <span class="sm-ob-tag" id="sm-ob-tag" style="display:none">ORDER BLOCK</span>
+      </div>
+
+      <!-- Signal list (smart money signals) -->
+      <div class="sm-signals-list" id="sm-signals-list">
+        <div class="sm-signal-empty">Scanning for institutional footprints…</div>
+      </div>
+
+      <!-- Pressure bar -->
+      <div class="sm-strength-wrap">
+        <div class="sm-strength-label-row">
+          <span class="sm-strength-label">Institutional Pressure</span>
+          <span class="sm-strength-pct" id="sm-strength-pct">0%</span>
+        </div>
+        <div class="sm-strength-track">
+          <div class="sm-strength-fill CALM" id="sm-strength-fill" style="width:0%"></div>
+          <div class="sm-thr" style="left:35%"></div>
+          <div class="sm-thr" style="left:65%"></div>
+        </div>
+        <div class="sm-zones-row">
+          <span class="sm-zone calm">CALM</span>
+          <span class="sm-zone building">BUILDING</span>
+          <span class="sm-zone active">ACTIVE</span>
+        </div>
       </div>
     </section>
 
