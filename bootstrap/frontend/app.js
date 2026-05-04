@@ -862,10 +862,11 @@ async function loadActiveMode() {
     const res = await fetch("/mode");
     if (!res.ok) return;
     const d = await res.json();
-    if (d?.active) {
-      _activeMode = d.active;
+    const activeName = d?.active?.name || d?.active;
+    if (activeName && typeof activeName === "string") {
+      _activeMode = activeName;
       const sel = document.getElementById("mode-select");
-      if (sel) sel.value = d.active;
+      if (sel) sel.value = activeName;
     }
   } catch (e) { /* silent */ }
 }
@@ -907,8 +908,9 @@ async function autoSuggestMode() {
     const d = await res.json();
     const suggested = d?.suggested;
     if (!suggested) return;
+    const reason = Array.isArray(d.reasoning) ? d.reasoning[0] : (d.reason || "");
     document.getElementById("status-msg").textContent =
-      "Suggested: " + suggested + (d.reason ? " — " + d.reason : "");
+      "Suggested: " + suggested + (reason ? " — " + reason : "");
     const sel = document.getElementById("mode-select");
     if (sel) sel.value = suggested;
     await setMode(suggested);
@@ -973,6 +975,110 @@ async function runBacktest() {
     if (auto) auto.addEventListener("click", autoSuggestMode);
     if (btn)  btn.addEventListener("click", runBacktest);
     loadActiveMode();
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+// ═══ NEURAL NETWORK — AGENT CONSENSUS (v3.5) ═══
+let _decisionCache = null;
+let _decisionTimer = null;
+
+async function fetchDecision() {
+  try {
+    const res = await fetch("/decision");
+    if (!res.ok) return;
+    _decisionCache = await res.json();
+    renderConsensus(_decisionCache);
+  } catch (_) {}
+}
+
+function renderConsensus(d) {
+  if (!d) return;
+  const auto    = d.auto     || {};
+  const fusion  = d.fusion   || {};
+  const modes   = d.mode_brains || [];
+  const risk    = d.risk     || {};
+  const final_  = d.final    || {};
+
+  // ── Final badge ───────────────────────────────────────────────
+  const badge = document.getElementById("cnx-final-badge");
+  if (badge) {
+    const act = final_.action || "WAIT";
+    badge.textContent = act;
+    badge.className   = "cnx-final-badge " + act;
+  }
+
+  // ── AUTO row ──────────────────────────────────────────────────
+  const modeEl  = document.getElementById("cnx-auto-mode");
+  const scoreEl = document.getElementById("cnx-auto-score");
+  const reaEl   = document.getElementById("cnx-auto-reason");
+  if (modeEl)  modeEl.textContent  = auto.winner   || "—";
+  if (scoreEl) scoreEl.textContent = auto.score != null ? (auto.score * 100).toFixed(0) + "%" : "—";
+  if (reaEl)   reaEl.textContent   = (auto.reason || "").replace(/Best brain:.*?·\s*/, "");
+
+  // ── Vote counters ─────────────────────────────────────────────
+  const votes = auto.votes || {};
+  const waitN = 4 - (votes.BUY || 0) - (votes.SELL || 0);
+  const setN  = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
+  setN("cnx-vote-buy-n",  votes.BUY  || 0);
+  setN("cnx-vote-sell-n", votes.SELL || 0);
+  setN("cnx-vote-wait-n", Math.max(0, waitN));
+
+  // ── Mode rows ─────────────────────────────────────────────────
+  const modesEl = document.getElementById("cnx-modes");
+  if (modesEl && modes.length) {
+    const winner = auto.winner;
+    modesEl.innerHTML = modes.map(m => {
+      const isW  = m.mode === winner;
+      const dec  = m.decision || "WAIT";
+      const pct  = Math.round((m.score || 0) * 100);
+      return `
+        <div class="cnx-mode-row ${dec}${isW ? " winner" : ""}">
+          <span class="cnx-mode-name">${m.mode}</span>
+          <span class="cnx-mode-decision ${dec}">${dec}</span>
+          <div class="cnx-mode-bar-track">
+            <div class="cnx-mode-bar-fill ${dec}" style="width:${pct}%"></div>
+          </div>
+          <span class="cnx-mode-score">${pct}%</span>
+          ${isW ? '<span class="cnx-mode-winner-star">★</span>' : '<span style="width:12px"></span>'}
+        </div>`;
+    }).join("");
+  }
+
+  // ── Fusion row ────────────────────────────────────────────────
+  const fusionRow = document.getElementById("cnx-fusion-row");
+  if (fusionRow) {
+    fusionRow.style.display = "";
+    const confEl = document.getElementById("cnx-fused-conf");
+    const tierEl = document.getElementById("cnx-fused-tier");
+    const riskEl = document.getElementById("cnx-risk-mini");
+    if (confEl) confEl.textContent = fusion.fused_conf != null
+      ? (fusion.fused_conf * 100).toFixed(1) + "%" : "—";
+    if (tierEl) {
+      const tier = fusion.confidence_tier || "—";
+      tierEl.textContent = tier;
+      tierEl.className   = "cnx-f-tier " + tier;
+    }
+    if (riskEl) {
+      const allow = risk.allow;
+      const size  = risk.position_size;
+      riskEl.innerHTML = allow == null ? "" :
+        `<span style="color:${allow ? "#00d084" : "#ff3b5c"}">` +
+        (allow ? `✓ ${(size * 100).toFixed(2)}% size` : "✗ BLOCKED") +
+        `</span><br><span style="opacity:.5;font-size:9px">DD ${(risk.drawdown_today*100).toFixed(2)}%</span>`;
+    }
+  }
+}
+
+// Start polling /decision every 30s after initial load
+(function startConsensusPolling() {
+  const init = () => {
+    fetchDecision();
+    _decisionTimer = setInterval(fetchDecision, 30000);
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

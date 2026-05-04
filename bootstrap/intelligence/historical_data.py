@@ -25,7 +25,8 @@ CACHE_FILE = os.path.join(_BASE, "data", "historical_cache.json")
 YF_BASE = "https://query1.finance.yahoo.com/v8/finance/chart"
 YF_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AI-Gold-Intel/1.0)"}
 YF_TIMEOUT = 10
-HIST_TTL = 24 * 3600
+HIST_TTL   = 12 * 3600
+MAX_BARS   = 520
 
 SYMBOLS = {
     "gold":  "GC=F",

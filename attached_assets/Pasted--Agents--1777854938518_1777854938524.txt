@@ -1,0 +1,199 @@
+الفكرة ممتازة—واجعلها “وكلاء تحليل (Agents)” بدل أزرار شكلية. لكن لا تترك كل زر يعمل بحرّية؛ اربطهم بـ محرك قرار واحد مع قواعد حسم واضحة حتى لا تتضارب النتائج.
+
+
+---
+
+🧠 التصميم الصحيح
+
+1) كل زر = وكيل (Mode Agent)
+
+LONG / DAILY / MID / SCALP / AUTO
+كل واحد يغيّر:
+
+الإطار الزمني
+
+الأوزان (Weights)
+
+حساسية المخاطر
+
+شروط الدخول
+
+
+2) محرك واحد للحسم
+
+جميع الوكلاء يمرّون بنفس الـ Pipeline
+(Adapter → Agents → Fusion → Risk)
+
+الفرق فقط في الإعدادات، لا في المنطق
+
+
+
+---
+
+⚙️ تعريف أوضاع التشغيل
+
+📁 app/core/mode_profiles.py
+
+MODES = {
+    "LONG": {
+        "tf": "W1",
+        "weights": {"base": 0.5, "macro": 0.3, "orderflow": 0.1, "trap": 0.1},
+        "min_conf": 0.75,
+        "risk": 0.01
+    },
+    "DAILY": {
+        "tf": "D1",
+        "weights": {"base": 0.4, "macro": 0.2, "orderflow": 0.25, "trap": 0.15},
+        "min_conf": 0.7,
+        "risk": 0.01
+    },
+    "MID": {
+        "tf": "H4",
+        "weights": {"base": 0.35, "macro": 0.15, "orderflow": 0.3, "trap": 0.2},
+        "min_conf": 0.68,
+        "risk": 0.008
+    },
+    "SCALP": {
+        "tf": "H4",
+        "weights": {"base": 0.25, "macro": 0.1, "orderflow": 0.4, "trap": 0.25},
+        "min_conf": 0.65,
+        "risk": 0.005
+    }
+}
+
+
+---
+
+🧠 3) تحويل الزر إلى وكيل
+
+📁 app/core/mode_agent.py
+
+from app.core.mode_profiles import MODES
+
+def apply_mode(mode, p, agents_output):
+    cfg = MODES[mode]
+
+    base = p.confidence
+    of = agents_output["orderflow"]["score"]
+    ma = agents_output["macro"]["macro_score"]
+    tr = agents_output["trap"]["trap_score"]
+
+    w = cfg["weights"]
+
+    score = (
+        w["base"]*base +
+        w["orderflow"]*of +
+        w["macro"]*ma -
+        w["trap"]*tr
+    )
+
+    decision = "WAIT"
+    if score >= cfg["min_conf"]:
+        decision = p.signal if p.signal in ["BUY", "SELL"] else "WAIT"
+
+    return {
+        "mode": mode,
+        "score": score,
+        "decision": decision,
+        "risk": cfg["risk"]
+    }
+
+
+---
+
+🔥 4) AUTO = مدير الوكلاء
+
+بدل اختيار يدوي، AUTO يختار الأفضل:
+
+def auto_select(results):
+    # results = list of outputs from modes
+    best = max(results, key=lambda x: x["score"])
+
+    if best["score"] < 0.65:
+        return {"decision": "WAIT", "mode": "NONE"}
+
+    return best
+
+
+---
+
+🔗 5) ربطها داخل Orchestrator
+
+from app.core.mode_agent import apply_mode
+from app.core.mode_profiles import MODES
+
+modes_results = []
+
+for m in MODES:
+    res = apply_mode(m, p, {
+        "orderflow": of,
+        "trap": tr,
+        "macro": ma
+    })
+    modes_results.append(res)
+
+final = auto_select(modes_results)
+
+
+---
+
+🌐 6) واجهة المستخدم (الفكرة)
+
+بدل زر:
+
+> “سكالب”
+
+
+
+يصبح:
+
+> “وكيل سكالب يحلل السوق الآن”
+
+
+
+وتعرض:
+
+LONG   → WAIT (0.61)
+DAILY  → BUY  (0.72)
+MID    → BUY  (0.75)
+SCALP  → SELL (0.69)
+
+FINAL → BUY (MID)
+
+
+---
+
+⚠️ أهم نقطة
+
+> لا تجعل الزر يغيّر الشكل فقط
+بل يغيّر طريقة التفكير
+
+
+
+
+---
+
+🧠 ماذا حققت الآن؟
+
+✔ كل زر = تحليل كامل
+✔ كل وضع = عقل مختلف
+✔ AUTO = اختيار الأفضل
+✔ لا تضارب
+✔ قرار واحد واضح
+
+
+---
+
+🎯 الخلاصة
+
+> أنت لم تعد تختار “نوع صفقة”
+بل تختار أي عقل يحلل السوق
+
+
+
+
+---
+
+إذا تريد المستوى الأعلى:
+
+"نجعل كل Mode يتعلم من نتائجه (Performance Memory لكل وكيل)"

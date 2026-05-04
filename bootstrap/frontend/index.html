@@ -6,6 +6,7 @@
   <title>XAU/USD Intelligence Terminal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/ui/favicon.svg"/>
   <link rel="stylesheet" href="/ui/style.css"/>
 </head>
 <body>
@@ -378,6 +379,34 @@
 
   <!-- ── RIGHT PANEL ── -->
   <aside class="panel right-panel">
+
+    <!-- ★ NEURAL NETWORK — AGENT CONSENSUS ★ -->
+    <section class="card consensus-card" id="consensus-card">
+      <div class="cnx-header">
+        <div class="card-label" style="margin-bottom:0">NEURAL NETWORK · AGENTS</div>
+        <div class="cnx-final-badge" id="cnx-final-badge">SCANNING</div>
+      </div>
+      <div class="cnx-auto-row" id="cnx-auto-row">
+        <span class="cnx-auto-label">AUTO WINNER</span>
+        <span class="cnx-auto-mode" id="cnx-auto-mode">—</span>
+        <span class="cnx-auto-score" id="cnx-auto-score">—</span>
+        <span class="cnx-auto-reason" id="cnx-auto-reason"></span>
+      </div>
+      <div class="cnx-votes-row">
+        <span class="cnx-vote-item" id="cnx-vote-buy">▲ BUY <b id="cnx-vote-buy-n">0</b></span>
+        <span class="cnx-vote-item" id="cnx-vote-sell">▼ SELL <b id="cnx-vote-sell-n">0</b></span>
+        <span class="cnx-vote-item cnx-vote-wait">— WAIT <b id="cnx-vote-wait-n">0</b></span>
+      </div>
+      <div class="cnx-modes" id="cnx-modes"></div>
+      <div class="cnx-fusion-row" id="cnx-fusion-row" style="display:none">
+        <div class="cnx-fused">
+          <span class="cnx-f-label">FUSED</span>
+          <span class="cnx-f-val" id="cnx-fused-conf">—</span>
+          <span class="cnx-f-tier" id="cnx-fused-tier">—</span>
+        </div>
+        <div class="cnx-risk-mini" id="cnx-risk-mini"></div>
+      </div>
+    </section>
 
     <!-- ★ TRAP DETECTOR ★ -->
     <section class="card trap-card" id="trap-card">

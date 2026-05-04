@@ -1,25 +1,25 @@
 {
-  "updated_at": 1777840858.7734804,
+  "updated_at": 1777855603.8931174,
   "models": [
     {
-      "url": "https://github.com/zukijourney/api-oss/",
-      "latency": 0.106,
+      "url": "https://github.com/zukijourney",
+      "latency": 0.128,
       "quality": 1.0,
-      "score": 6.911,
+      "score": 5.768,
       "status": 422
     },
     {
       "url": "https://github.com/Lomusire",
-      "latency": 0.106,
+      "latency": 0.134,
       "quality": 1.0,
-      "score": 6.88,
+      "score": 5.508,
       "status": 422
     },
     {
-      "url": "https://voidai.app/pricing",
-      "latency": 0.108,
+      "url": "https://helixmind.online/#pricing",
+      "latency": 0.149,
       "quality": 1.0,
-      "score": 6.755,
+      "score": 5.007,
       "status": 403
     }
   ]

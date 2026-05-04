@@ -901,3 +901,93 @@ html, body {
 .bt-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #fff; }
 .bt-val.pos { color: #28d472; }
 .bt-val.neg { color: #ff4d4d; }
+
+/* ═══ NEURAL NETWORK CONSENSUS CARD ═══ */
+.consensus-card {
+  border: 1px solid var(--border2);
+}
+.cnx-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+}
+.cnx-final-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: 1.2px; padding: 3px 8px;
+  border-radius: 4px; background: rgba(255,255,255,0.06); color: var(--text2);
+}
+.cnx-final-badge.BUY  { background: rgba(0,208,132,0.18); color: #00d084; }
+.cnx-final-badge.SELL { background: rgba(255,59,92,0.18);  color: #ff3b5c; }
+.cnx-final-badge.WAIT { background: rgba(245,158,11,0.18); color: #f59e0b; }
+
+.cnx-auto-row {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+  padding: 6px 8px; background: rgba(255,255,255,0.025); border-radius: 5px;
+}
+.cnx-auto-label { font-size: 9px; letter-spacing: 0.8px; opacity: 0.5; font-weight: 700; }
+.cnx-auto-mode  { font-size: 12px; font-weight: 800; color: var(--gold); font-family: var(--mono); }
+.cnx-auto-score { font-size: 11px; font-weight: 700; font-family: var(--mono); color: var(--text); }
+.cnx-auto-reason {
+  font-size: 9px; opacity: 0.55; margin-left: auto;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;
+}
+
+.cnx-votes-row {
+  display: flex; gap: 6px; margin-bottom: 8px;
+}
+.cnx-vote-item {
+  flex: 1; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 4px 0; border-radius: 4px; background: rgba(255,255,255,0.03);
+}
+.cnx-vote-item b { font-size: 14px; display: block; margin-top: 1px; }
+.cnx-vote-item#cnx-vote-buy  { color: #00d084; }
+.cnx-vote-item#cnx-vote-sell { color: #ff3b5c; }
+.cnx-vote-item.cnx-vote-wait { color: #f59e0b; }
+
+.cnx-modes { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.cnx-mode-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 8px; border-radius: 5px; background: rgba(255,255,255,0.02);
+  border-left: 3px solid transparent;
+}
+.cnx-mode-row.BUY  { border-left-color: #00d084; background: rgba(0,208,132,0.04); }
+.cnx-mode-row.SELL { border-left-color: #ff3b5c; background: rgba(255,59,92,0.04); }
+.cnx-mode-row.WAIT { border-left-color: #3a4a5a; }
+.cnx-mode-row.winner { border-left-color: var(--gold) !important; background: rgba(245,158,11,0.06) !important; }
+.cnx-mode-name {
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; width: 42px; color: var(--text2);
+}
+.cnx-mode-decision {
+  font-size: 10px; font-weight: 800; width: 32px; font-family: var(--mono);
+}
+.cnx-mode-decision.BUY  { color: #00d084; }
+.cnx-mode-decision.SELL { color: #ff3b5c; }
+.cnx-mode-decision.WAIT { color: #f59e0b; }
+.cnx-mode-bar-track {
+  flex: 1; height: 5px; background: rgba(255,255,255,0.04); border-radius: 3px; overflow: hidden;
+}
+.cnx-mode-bar-fill {
+  height: 100%; border-radius: 3px; transition: width 0.4s ease;
+  background: linear-gradient(90deg, #1e3a5a, #2b6cff);
+}
+.cnx-mode-bar-fill.BUY  { background: linear-gradient(90deg, #004d24, #00d084); }
+.cnx-mode-bar-fill.SELL { background: linear-gradient(90deg, #5c001a, #ff3b5c); }
+.cnx-mode-score { font-size: 10px; font-family: var(--mono); font-weight: 700; width: 32px; text-align: right; }
+.cnx-mode-winner-star { font-size: 10px; }
+
+.cnx-fusion-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px; border-radius: 5px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06); margin-top: 4px;
+}
+.cnx-fused { display: flex; align-items: center; gap: 6px; }
+.cnx-f-label { font-size: 9px; letter-spacing: 1px; opacity: 0.5; font-weight: 700; }
+.cnx-f-val { font-size: 14px; font-weight: 800; font-family: var(--mono); color: var(--white); }
+.cnx-f-tier {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.8px; padding: 2px 6px;
+  border-radius: 3px; background: rgba(255,255,255,0.06); color: var(--text2);
+}
+.cnx-f-tier.INSTITUTIONAL { background: rgba(245,158,11,0.2); color: var(--gold); }
+.cnx-f-tier.HIGH          { background: rgba(0,208,132,0.15); color: #00d084; }
+.cnx-f-tier.MODERATE      { background: rgba(44,114,255,0.15); color: #7bb3ff; }
+.cnx-f-tier.LOW           { background: rgba(255,59,92,0.12);  color: #ff7b8a; }
+.cnx-risk-mini {
+  font-size: 10px; opacity: 0.7; font-family: var(--mono); text-align: right;
+}
