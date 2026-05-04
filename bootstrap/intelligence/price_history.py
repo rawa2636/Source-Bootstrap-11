@@ -20,7 +20,7 @@ from atomic_json import read_json, write_json
 _BASE = os.path.dirname(os.path.dirname(__file__))
 FILE = os.path.join(_BASE, "data", "price_history.json")
 
-MAX_POINTS = 500
+MAX_POINTS = 100
 MIN_FOR_STATS = 10
 MIN_FOR_ATR = 20
 

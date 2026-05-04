@@ -28,6 +28,19 @@ from intelligence.mode_manager import (
 from intelligence.backtester import run_backtest, factor_attribution
 from broadcast import broadcaster
 
+from agents.orderflow import run_orderflow
+from agents.trap_agent import run_trap as run_trap_agent
+from agents.macro_agent import run_macro as run_macro_agent
+from core.mode_agent import run_all_modes, auto_select
+from core.fusion import fuse as fuse_decision
+from core.risk import compute_risk, get_state as get_risk_state
+from core.execution import execute as execute_order
+from core.performance_memory import (
+    record as record_performance,
+    get_performance,
+    get_accuracy as perf_accuracy,
+)
+
 setup_logging()
 log = get_logger("main")
 
@@ -331,3 +344,139 @@ async def live_ws(ws: WebSocket):
 @app.get("/live/stats", summary="Broadcaster stats — subscribers, ticks, payload age")
 def live_stats():
     return broadcaster.stats()
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  NEURAL NETWORK DECISION ENGINE  (المخطط 1 — الشبكة العصبية المؤسسية)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _quality_penalty(intel: dict) -> tuple[float, list[str]]:
+    """تحسب عقوبة الجودة بناءً على عمر البيانات وصحتها."""
+    flags: list[str] = []
+    penalty = 0.0
+    age = time.time() - _intel_cache.get("ts", 0)
+    if age > 90:
+        penalty += 0.15
+        flags.append(f"stale_data: {int(age)}s")
+    price = (intel.get("market") or {}).get("xauusd", 0)
+    if not price or price <= 0:
+        penalty += 0.40
+        flags.append("invalid_price")
+    if intel.get("news_count", 0) < 3:
+        penalty += 0.10
+        flags.append("low_news_count")
+    return penalty, flags
+
+
+@app.get("/decision", summary="Institutional Neural Network Decision Engine")
+def decision_endpoint():
+    """
+    المحرك الرئيسي — شبكة عصبية تربط جميع الوكلاء:
+    Adapter → Validation → Agents (OrderFlow/Trap/Macro) →
+    Mode Brains (LONG/DAILY/MID/SCALP) → Fusion → Risk → Execution
+    """
+    intel = get_intelligence()
+    if intel is None:
+        raise HTTPException(status_code=503, detail="Pipeline warming up — retry in 10s")
+
+    signal     = intel.get("signal", {})
+    market     = intel.get("market", {})
+    levels     = intel.get("levels", {})
+    sentiment  = intel.get("sentiment", {})
+    traps_raw  = intel.get("traps", {})
+    macro_data = intel.get("macro") or macro_snapshot()
+    cot_data   = intel.get("cot")
+
+    price      = market.get("xauusd", 0)
+    base_conf  = signal.get("confidence", 0.0)
+    base_dir   = signal.get("direction", "WAIT")
+
+    # ── 1. Validation ─────────────────────────────────────────────
+    penalty, flags = _quality_penalty(intel)
+
+    # ── 2. Agent Layer ────────────────────────────────────────────
+    of_out   = run_orderflow(price, base_dir, base_conf, levels, market, macro_data)
+    trap_out = run_trap_agent(price, base_dir, base_conf, levels, sentiment, macro_data, cot_data, traps_raw)
+    macro_out = run_macro_agent(macro_data, cot_data)
+
+    agents = {
+        "orderflow": of_out,
+        "trap":      trap_out,
+        "macro":     macro_out,
+    }
+
+    # ── 3. Mode Brains (4 independent "عقول") ─────────────────────
+    modes_results = run_all_modes(base_dir, base_conf, agents)
+
+    # ── 4. AUTO Selector ─────────────────────────────────────────
+    auto_result = auto_select(modes_results)
+
+    # ── 5. Fusion ─────────────────────────────────────────────────
+    fusion_result = fuse_decision(intel, auto_result, modes_results, penalty)
+
+    final_action = fusion_result["final_action"]
+    fused_conf   = fusion_result["fused_conf"]
+
+    # ── 6. Risk Manager ──────────────────────────────────────────
+    risk = compute_risk(fused_conf, trap_out["trap_score"], fused_conf)
+
+    # ── 7. Execution ─────────────────────────────────────────────
+    active_mode_cfg = get_mode_config()
+    exec_result = execute_order(final_action, risk, price, signal, active_mode_cfg)
+
+    return {
+        "version":     "3.5.0",
+        "timestamp":   time.time(),
+        "price":       price,
+        "quality":     {"penalty": penalty, "flags": flags},
+        "agents": {
+            "orderflow": of_out,
+            "trap":      trap_out,
+            "macro":     macro_out,
+        },
+        "mode_brains": modes_results,
+        "auto": {
+            "winner":     auto_result.get("mode"),
+            "decision":   auto_result.get("decision"),
+            "score":      auto_result.get("score"),
+            "reason":     auto_result.get("auto_reason"),
+            "votes":      {
+                "BUY":  auto_result.get("buy_votes", 0),
+                "SELL": auto_result.get("sell_votes", 0),
+            },
+        },
+        "fusion":    fusion_result,
+        "final":     {
+            "action":     final_action,
+            "confidence": fused_conf,
+            "tier":       fusion_result.get("confidence_tier"),
+        },
+        "risk":      risk,
+        "execution": exec_result,
+        "base_signal": {
+            "direction":  base_dir,
+            "confidence": base_conf,
+            "score":      signal.get("score"),
+            "entry":      signal.get("entry"),
+            "stop_loss":  signal.get("stop_loss"),
+        },
+    }
+
+
+@app.post("/performance", summary="Record agent performance outcome for self-learning")
+def performance_record(mode: str, decision: str, outcome: str):
+    if mode not in {"LONG", "DAILY", "MID", "SCALP", "AUTO"}:
+        raise HTTPException(status_code=422, detail="mode must be LONG/DAILY/MID/SCALP/AUTO")
+    if outcome not in {"correct", "incorrect", "partial"}:
+        raise HTTPException(status_code=422, detail="outcome must be correct/incorrect/partial")
+    return record_performance(mode, decision, outcome)
+
+
+@app.get("/performance", summary="Agent performance memory — accuracy per mode")
+def performance_get():
+    return get_performance()
+
+
+@app.get("/risk/state", summary="Current daily risk state — drawdown + budget remaining")
+def risk_status():
+    return get_risk_state()
