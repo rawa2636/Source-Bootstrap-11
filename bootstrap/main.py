@@ -7,7 +7,7 @@ import collections
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, Header, Request, Depends
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, Header, Request, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -22,6 +22,8 @@ from intelligence.memory import load_memory, update_memory, get_accuracy, VALID_
 from intelligence.model_pool import load_pool, select_best_models
 from intelligence.macro_data import macro_snapshot
 from intelligence.cot_data import fetch_gold_cot
+from intelligence.smart_money import analyze_smart_money
+from intelligence.price_history import load_history as load_price_history
 from intelligence.mode_manager import (
     get_mode_config, set_mode, list_modes, auto_suggest, VALID_MODES,
 )
@@ -420,9 +422,15 @@ def decision_endpoint():
     # ── 6. Risk Manager ──────────────────────────────────────────
     risk = compute_risk(fused_conf, trap_out["trap_score"], fused_conf)
 
-    # ── 7. Execution ─────────────────────────────────────────────
+    # ── 7. Execution (mode-aware SL/TP) ──────────────────────────
     active_mode_cfg = get_mode_config()
     exec_result = execute_order(final_action, risk, price, signal, active_mode_cfg)
+
+    # ── 8. Smart Money Intelligence ───────────────────────────────
+    price_history = load_price_history()
+    smart_money = analyze_smart_money(
+        price, levels, market, cot_data, price_history, signal
+    )
 
     return {
         "version":     "3.5.0",
@@ -452,7 +460,9 @@ def decision_endpoint():
             "tier":       fusion_result.get("confidence_tier"),
         },
         "risk":      risk,
-        "execution": exec_result,
+        "execution":   exec_result,
+        "smart_money": smart_money,
+        "active_mode": active_mode_cfg.get("tf", "D1") if active_mode_cfg else "D1",
         "base_signal": {
             "direction":  base_dir,
             "confidence": base_conf,
