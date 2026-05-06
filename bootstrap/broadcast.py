@@ -6,6 +6,9 @@ One background asyncio task computes the intelligence payload every
 
 Replaces the old per-client "compute on each tick" pattern, which made
 load grow linearly with subscribers.
+
+Puter integration: after each tick, saves state to Puter storage
+(with smart cache and fallback — never blocks the broadcast loop).
 """
 
 import asyncio
@@ -54,6 +57,13 @@ class Broadcaster:
         async with self._lock:
             self._clients.discard(ws)
 
+    async def _save_to_puter(self, payload: dict) -> None:
+        try:
+            from services.puter_storage import maybe_save_state
+            await maybe_save_state(payload)
+        except Exception as e:
+            log.debug("puter save skipped: %s", e)
+
     async def _broadcast_once(self) -> None:
         if not self._compute_fn:
             return
@@ -69,6 +79,8 @@ class Broadcaster:
         self._last_payload = payload
         self._last_compute_at = time.time()
         self._tick_count += 1
+
+        asyncio.ensure_future(self._save_to_puter(payload))
 
         async with self._lock:
             clients = list(self._clients)

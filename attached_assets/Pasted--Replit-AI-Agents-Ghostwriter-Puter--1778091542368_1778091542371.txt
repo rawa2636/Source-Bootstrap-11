@@ -1,0 +1,163 @@
+هذا برومبت جاهز تضعه في Replit (AI/Agents أو Ghostwriter) ليحوّل مشروعك لاستخدام Puter كطبقة تخزين مع معالجة مشاكل الانقطاع، الكاش، والتزامن:
+
+
+---
+
+🧠 البرومبت
+
+حوّل نظام التخزين في هذا المشروع إلى Hybrid Storage باستخدام Puter كطبقة خارجية.
+
+الأهداف:
+- حل مشاكل فقدان البيانات في Replit
+- حفظ الحالات المهمة خارج الذاكرة
+- إضافة كاش ذكي وتقليل الضغط
+- ضمان الاستمرارية عند إعادة التشغيل
+
+المهام المطلوبة:
+
+1) إنشاء خدمة جديدة:
+app/services/puter_storage.py
+
+تحتوي:
+- puter_write(path, data)
+- puter_read(path)
+- puter_append(path, data)
+- puter_cache (TTL 5 ثواني)
+
+2) آلية التخزين:
+- state:last → يُحفظ في Puter كل 5–10 ثواني
+- state:history → append في Puter (limit 200)
+- features:last → كاش محلي + نسخة في Puter
+
+3) الكاش:
+- لا تقرأ من Puter كل مرة
+- استخدم cache داخلي:
+   - إذا أقل من 5 ثواني → رجّع الكاش
+   - إذا انتهى → اسحب من Puter
+
+4) fallback:
+- إذا فشل Puter:
+   - خزّن في الذاكرة المحلية
+   - أعد المحاولة لاحقًا
+- لا توقف النظام
+
+5) retry logic:
+- 3 محاولات
+- timeout = 3s
+- delay بين المحاولات = 0.5s
+
+6) التزامن:
+- استخدم async/await
+- لا تحجب Engine Loop
+
+7) الربط:
+- عدّل orchestrator:
+   - بعد كل قرار → puter_write("mothana/state.json", decision)
+   - history → puter_append("mothana/history.json", decision)
+
+8) التحسين:
+- لا تحفظ كل tick
+- فقط:
+   - عند تغيير decision
+   - أو كل 5 ثواني
+
+9) التشغيل:
+- النظام يجب أن يعمل حتى لو Puter غير متاح
+- Puter مجرد طبقة دعم
+
+10) الهدف النهائي:
+- نظام لا يفقد البيانات
+- يعمل حتى عند إعادة تشغيل Replit
+- سريع (cache)
+- مستقر (fallback + retry)
+
+اكتب الكود كامل وجاهز للدمج بدون كسر أي جزء حالي.
+
+
+---
+
+⚙️ (اختياري) كود جاهز سريع بدل انتظار Replit
+
+📁 app/services/puter_storage.py
+
+import time, json, asyncio, httpx
+
+PUTER_API = "https://api.puter.com/fs"
+_cache = {}
+
+async def puter_write(path, data):
+    payload = json.dumps(data)
+
+    for _ in range(3):
+        try:
+            async with httpx.AsyncClient(timeout=3) as client:
+                await client.post(f"{PUTER_API}/write", json={
+                    "path": path,
+                    "content": payload
+                })
+                _cache[path] = {"data": data, "ts": time.time()}
+                return True
+        except:
+            await asyncio.sleep(0.5)
+    return False
+
+
+async def puter_read(path):
+    now = time.time()
+
+    # cache first
+    if path in _cache and now - _cache[path]["ts"] < 5:
+        return _cache[path]["data"]
+
+    for _ in range(3):
+        try:
+            async with httpx.AsyncClient(timeout=3) as client:
+                r = await client.post(f"{PUTER_API}/read", json={"path": path})
+                data = json.loads(r.text)
+                _cache[path] = {"data": data, "ts": now}
+                return data
+        except:
+            await asyncio.sleep(0.5)
+
+    return None
+
+
+async def puter_append(path, data):
+    existing = await puter_read(path) or []
+    existing.append(data)
+
+    if len(existing) > 200:
+        existing = existing[-200:]
+
+    return await puter_write(path, existing)
+
+
+---
+
+🧠 كيف تستخدمه
+
+داخل Orchestrator:
+
+from app.services.puter_storage import puter_write, puter_append
+
+await puter_write("mothana/state.json", decision)
+await puter_append("mothana/history.json", decision)
+
+
+---
+
+🎯 النتيجة
+
+✔ حل مشكلة فقدان البيانات
+✔ تخزين دائم خارج Replit
+✔ كاش سريع
+✔ النظام لا يتوقف
+
+
+---
+
+🔥 الخطوة التالية
+
+إذا تريد مستوى أعلى:
+
+نحوّل Puter إلى “ذاكرة تعلم” تحفظ نتائج الصفقات وتحسن النظام تلقائيًا

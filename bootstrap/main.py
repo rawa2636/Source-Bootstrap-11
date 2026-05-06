@@ -348,6 +348,23 @@ def live_stats():
     return broadcaster.stats()
 
 
+@app.get("/storage/status", summary="Puter hybrid storage layer status")
+async def storage_status():
+    try:
+        from services.puter_storage import _cache, _last_save_ts, LOCAL_FALLBACK_DIR
+        import os as _os
+        fallback_files = list(LOCAL_FALLBACK_DIR.glob("*.json")) if LOCAL_FALLBACK_DIR.exists() else []
+        return {
+            "cache_keys": list(_cache.keys()),
+            "last_save_ts": _last_save_ts,
+            "last_save_age_sec": round(time.time() - _last_save_ts, 1) if _last_save_ts else None,
+            "fallback_dir": str(LOCAL_FALLBACK_DIR),
+            "fallback_files": [f.name for f in fallback_files],
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  NEURAL NETWORK DECISION ENGINE  (المخطط 1 — الشبكة العصبية المؤسسية)
 # ─────────────────────────────────────────────────────────────────────────────

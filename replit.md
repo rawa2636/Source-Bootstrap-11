@@ -122,7 +122,17 @@ WebSocket Broadcast (/live) + REST API + v3.5.0 Dashboard UI
 
 ### Workflow
 
-- **Bootstrap API** — `cd bootstrap && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload`
+- **Bootstrap API** — `cd bootstrap && PORT=5000 bash start.sh` (يعمل على port 5000 في Replit)
+
+### Puter Hybrid Storage (`bootstrap/services/puter_storage.py`)
+
+- `puter_write(path, data)` — يكتب إلى Puter مع كاش محلي + fallback إلى ملفات JSON
+- `puter_read(path)` — يقرأ مع TTL cache = 5 ثواني
+- `puter_append(path, data)` — يضيف للتاريخ (max 200 إدخال)
+- `maybe_save_state(decision)` — يحفظ فقط عند تغيير القرار أو كل 5 ثواني
+- Fallback directory: `bootstrap/data/puter_fallback/`
+- Retry: 3 محاولات، timeout=3s، delay=0.5s
+- النظام يعمل حتى عند عدم توفر Puter
 
 ## Key Commands
 

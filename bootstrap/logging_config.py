@@ -34,7 +34,7 @@ def setup_logging() -> None:
     root.addHandler(handler)
     root.setLevel(level)
 
-    for noisy in ("apscheduler.scheduler", "apscheduler.executors.default", "watchfiles"):
+    for noisy in ("apscheduler.scheduler", "apscheduler.executors.default", "watchfiles", "httpx", "httpcore"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
     _configured = True
