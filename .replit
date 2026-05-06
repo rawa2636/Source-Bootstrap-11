@@ -2,7 +2,7 @@ modules = ["nodejs-24", "python-3.11"]
 
 [deployment]
 router = "application"
-deploymentTarget = "vm"
+deploymentTarget = "cloudrun"
 run = ["bash", "-c", "cd bootstrap && PORT=5000 bash start.sh"]
 
 [deployment.postBuild]
