@@ -34,22 +34,34 @@ def health_sweep() -> None:
 
     with ThreadPoolExecutor(max_workers=20) as pool:
         futures = {pool.submit(_check_entry, e): e for e in reg}
-        for future in as_completed(futures):
-            try:
-                entry, alive = future.result()
-                results.append((entry, alive))
-            except Exception:
-                pass
+        try:
+            for future in as_completed(futures, timeout=60):
+                try:
+                    entry, alive = future.result()
+                    results.append((entry, alive))
+                except Exception:
+                    pass
+        except TimeoutError:
+            for fut, entry in futures.items():
+                if fut.done():
+                    try:
+                        e, alive = fut.result()
+                        results.append((e, alive))
+                    except Exception:
+                        pass
 
     for entry, alive in results:
         mark_checked(entry, alive)
         if not alive and entry.get("backup"):
-            for backup in entry["backup"]:
-                if check(backup):
-                    entry["primary"] = backup
-                    mark_checked(entry, True)
-                    changed += 1
-                    break
+            for backup in entry["backup"][:3]:
+                try:
+                    if check(backup):
+                        entry["primary"] = backup
+                        mark_checked(entry, True)
+                        changed += 1
+                        break
+                except Exception:
+                    pass
 
     reg, pruned = prune_dead(reg)
     if pruned:

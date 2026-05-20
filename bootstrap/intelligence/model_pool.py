@@ -80,10 +80,23 @@ def select_best_models(k: int = 3, limit: int = 98) -> list[dict]:
     results: list[dict] = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {pool.submit(score_model, url): url for url in candidates}
-        for fut in as_completed(futures):
-            res = fut.result()
-            if res:
-                results.append(res)
+        try:
+            for fut in as_completed(futures, timeout=90):
+                try:
+                    res = fut.result()
+                    if res:
+                        results.append(res)
+                except Exception:
+                    pass
+        except TimeoutError:
+            for fut in futures:
+                if fut.done():
+                    try:
+                        res = fut.result()
+                        if res:
+                            results.append(res)
+                    except Exception:
+                        pass
 
     ranked = sorted(results, key=lambda x: -x["score"])
     best = ranked[:max(1, k)]
