@@ -54,16 +54,21 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if 
 FEEDBACK_RATE_LIMIT = int(os.getenv("FEEDBACK_RATE_LIMIT", "30"))
 FEEDBACK_WINDOW_SEC = 60
 
-_intel_cache = {"data": None, "ts": 0}
-_intel_lock  = threading.Lock()
-CACHE_TTL    = 60
-REFRESH_INTERVAL = 60
+_intel_cache    = {"data": None, "ts": 0}
+_intel_lock     = threading.Lock()
+_refresh_running = threading.Event()
+CACHE_TTL        = 90
+REFRESH_INTERVAL = 120
 
 _feedback_hits: dict[str, collections.deque] = {}
 _feedback_lock = threading.Lock()
 
 
 def _refresh_cache() -> dict | None:
+    if _refresh_running.is_set():
+        with _intel_lock:
+            return _intel_cache["data"]
+    _refresh_running.set()
     try:
         data = run_intelligence()
         if data:
@@ -72,14 +77,17 @@ def _refresh_cache() -> dict | None:
                 _intel_cache["ts"]   = time.time()
         return data
     except Exception as e:
-        log.error("cache refresh error: %s", e)
-        return None
+        log.warning("cache refresh skipped: %s", e)
+        with _intel_lock:
+            return _intel_cache["data"]
+    finally:
+        _refresh_running.clear()
 
 
 def _background_refresher():
     while True:
-        _refresh_cache()
         time.sleep(REFRESH_INTERVAL)
+        _refresh_cache()
 
 
 def get_intelligence() -> dict | None:

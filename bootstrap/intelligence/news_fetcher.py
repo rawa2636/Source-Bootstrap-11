@@ -224,11 +224,19 @@ def fetch_news() -> list[dict]:
 
     with ThreadPoolExecutor(max_workers=16) as pool:
         futures = {pool.submit(_fetch_feed, src): src for src in FEED_SOURCES}
-        for future in as_completed(futures, timeout=12):
-            try:
-                raw.extend(future.result())
-            except Exception:
-                pass
+        try:
+            for future in as_completed(futures, timeout=12):
+                try:
+                    raw.extend(future.result())
+                except Exception:
+                    pass
+        except TimeoutError:
+            for fut in futures:
+                if fut.done():
+                    try:
+                        raw.extend(fut.result())
+                    except Exception:
+                        pass
 
     # Deduplicate by title hash
     seen_batch: dict[str, dict] = {}
@@ -353,30 +361,54 @@ def enrich_news(news: list[dict]) -> list[dict]:
         tier_b_futures = {pool.submit(_enrich_one, item): item for item in rest}
 
         all_futures = {**tier_a_futures, **tier_b_futures}
-        for future in as_completed(all_futures, timeout=20):
-            try:
-                enriched.append(future.result())
-            except Exception:
-                item = all_futures[future]
-                # Hard fallback: never drop an article, use title only
-                enriched.append({
-                    "title":       item["title"],
-                    "source":      item.get("source", ""),
-                    "source_url":  item.get("source_url", ""),
-                    "source_tier": item.get("source_tier", "unknown"),
-                    "link":        item.get("link", ""),
-                    "published":   item.get("published", ""),
-                    "timestamp":   _parse_published_ms(item.get("published", "")),
-                    "is_new":      item.get("is_new", False),
-                    "summary":     item["title"][:160],
-                    "sentiment":   "neutral",
-                    "impact":      "low",
-                    "confidence":  0.0,
-                    "evidence":    [],
-                    "signals":     [],
-                    "bull_score":  0,
-                    "bear_score":  0,
-                })
+        try:
+            for future in as_completed(all_futures, timeout=20):
+                try:
+                    enriched.append(future.result())
+                except Exception:
+                    item = all_futures[future]
+                    enriched.append({
+                        "title":       item["title"],
+                        "source":      item.get("source", ""),
+                        "source_url":  item.get("source_url", ""),
+                        "source_tier": item.get("source_tier", "unknown"),
+                        "link":        item.get("link", ""),
+                        "published":   item.get("published", ""),
+                        "timestamp":   _parse_published_ms(item.get("published", "")),
+                        "is_new":      item.get("is_new", False),
+                        "summary":     item["title"][:160],
+                        "sentiment":   "neutral",
+                        "impact":      "low",
+                        "confidence":  0.0,
+                        "evidence":    [],
+                        "signals":     [],
+                        "bull_score":  0,
+                        "bear_score":  0,
+                    })
+        except TimeoutError:
+            for fut, item in all_futures.items():
+                if fut.done():
+                    try:
+                        enriched.append(fut.result())
+                    except Exception:
+                        enriched.append({
+                            "title":       item["title"],
+                            "source":      item.get("source", ""),
+                            "source_url":  item.get("source_url", ""),
+                            "source_tier": item.get("source_tier", "unknown"),
+                            "link":        item.get("link", ""),
+                            "published":   item.get("published", ""),
+                            "timestamp":   _parse_published_ms(item.get("published", "")),
+                            "is_new":      item.get("is_new", False),
+                            "summary":     item["title"][:160],
+                            "sentiment":   "neutral",
+                            "impact":      "low",
+                            "confidence":  0.0,
+                            "evidence":    [],
+                            "signals":     [],
+                            "bull_score":  0,
+                            "bear_score":  0,
+                        })
 
     # Re-sort: NEW first → high impact → institutional → confidence desc
     _tier_rank = {"institutional": 0, "macro": 1, "retail": 2, "unknown": 3}

@@ -1,26 +1,26 @@
 {
-  "updated_at": 1778091789.9176698,
+  "updated_at": 1779280686.543973,
   "models": [
     {
       "url": "https://voidai.app/pricing",
-      "latency": 0.264,
+      "latency": 0.095,
       "quality": 1.0,
-      "score": 2.949,
+      "score": 7.678,
       "status": 403
-    },
-    {
-      "url": "https://playground.electronhub.ai/model",
-      "latency": 0.336,
-      "quality": 1.0,
-      "score": 2.381,
-      "status": 429
     },
     {
       "url": "https://helixmind.online/#pricing",
-      "latency": 0.341,
+      "latency": 0.107,
       "quality": 1.0,
-      "score": 2.354,
+      "score": 6.817,
       "status": 403
+    },
+    {
+      "url": "https://star-history.com/#zukixa/cool-ai-stuff&Date",
+      "latency": 0.187,
+      "quality": 1.0,
+      "score": 4.039,
+      "status": 200
     }
   ]
 }
