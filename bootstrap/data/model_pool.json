@@ -1,26 +1,26 @@
 {
-  "updated_at": 1779280686.543973,
+  "updated_at": 1779281346.4779456,
   "models": [
     {
-      "url": "https://voidai.app/pricing",
-      "latency": 0.095,
+      "url": "https://discord.gg/nks3XTxdsN",
+      "latency": 0.093,
       "quality": 1.0,
-      "score": 7.678,
-      "status": 403
-    },
-    {
-      "url": "https://helixmind.online/#pricing",
-      "latency": 0.107,
-      "quality": 1.0,
-      "score": 6.817,
-      "status": 403
-    },
-    {
-      "url": "https://star-history.com/#zukixa/cool-ai-stuff&Date",
-      "latency": 0.187,
-      "quality": 1.0,
-      "score": 4.039,
+      "score": 7.817,
       "status": 200
+    },
+    {
+      "url": "https://voidai.app/pricing",
+      "latency": 0.103,
+      "quality": 1.0,
+      "score": 7.072,
+      "status": 403
+    },
+    {
+      "url": "https://helixmind.online/model",
+      "latency": 0.113,
+      "quality": 1.0,
+      "score": 6.471,
+      "status": 403
     }
   ]
 }
