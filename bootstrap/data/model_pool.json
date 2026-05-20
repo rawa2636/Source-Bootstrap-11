@@ -1,25 +1,25 @@
 {
-  "updated_at": 1779281346.4779456,
+  "updated_at": 1779281783.4717164,
   "models": [
     {
-      "url": "https://discord.gg/nks3XTxdsN",
-      "latency": 0.093,
-      "quality": 1.0,
-      "score": 7.817,
-      "status": 200
-    },
-    {
       "url": "https://voidai.app/pricing",
-      "latency": 0.103,
+      "latency": 0.086,
       "quality": 1.0,
-      "score": 7.072,
+      "score": 8.406,
       "status": 403
     },
     {
-      "url": "https://helixmind.online/model",
-      "latency": 0.113,
+      "url": "https://discord.gg/nks3XTxdsN",
+      "latency": 0.09,
       "quality": 1.0,
-      "score": 6.471,
+      "score": 8.117,
+      "status": 200
+    },
+    {
+      "url": "https://helixmind.online/model",
+      "latency": 0.098,
+      "quality": 1.0,
+      "score": 7.442,
       "status": 403
     }
   ]
